@@ -2,6 +2,8 @@
 
 ## Bringing maths to life
 
+**[Play EVERY in your browser →](https://missbehaver.github.io/EVERY-Explore/)**
+
 **Created by missbehaver and ChatGPT** · Public beta
 
 Play an A. Draw its vibration as a wave. Let one wave move a point from side to side while another moves it up and down. A shape appears.
@@ -12,7 +14,7 @@ EVERY is an interactive museum of sound, geometry, nature and the universe. Expl
 
 ### Your first visit
 
-Download [index.html](index.html) and open the saved file in a browser. GitHub’s file viewer shows the source. If the project has a website link in **About**, you can play there too.
+To play offline, download [index.html](index.html) and open the saved file in a browser. GitHub’s file viewer shows the source.
 
 - **Museum → Follow A4** takes you from one piano key through harmonics, geometry, ripples, light and the mathematics of waves.
 - **Museum → Electrostatics** lets you turn a model sphere, see charge separation and move a probe around two charges. Change one sign and check the midpoint. Can the electric field vanish while both charges are still there?
