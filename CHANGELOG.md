@@ -1,5 +1,14 @@
 # What’s new in EVERY
 
+## 1 January 2027 · The bookcase
+
+- **Discover** and **Library** are now a bookcase. Every room has its own ornament, with its name underneath.
+- **Museum** opens shelves of books, one for each of the 20 galleries. Galleries open taller, so the exhibits are in view. **All museum buttons** keeps the earlier page.
+- **Surprise me** lets the cat choose an exhibit.
+- **Flight map**: see where you are and which way you face. Tap the map to fly there. **Find it** brings you back out to face the sculpture. **Drop pin** marks a spot and **Go to pin** returns to it.
+- **Buttons and symbols** explains every control. Find it in How to, in Library, or behind **?** while flying.
+- Nothing was removed. With reduced motion or pause on, the map moves you straight there.
+
 ## 1 January 2027 · Investigate
 
 - **Investigate** in Learn and Discover offers three small experiments: predict, change one thing, count, then record what you noticed.
