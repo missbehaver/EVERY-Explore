@@ -9,6 +9,10 @@
 - Field notes and the journal use plain handwriting, easier to read. Fonts: Orbitron and Patrick Hand (SIL Open Font License, in `fonts/`).
 - The glitch effect is small and stays still with reduced motion.
 
+### Fixed
+
+- **Weave** gathered its threads onto a few points, and with 6 threads onto just one. Every thread now has its own end.
+
 ## 1 January 2027 · Tap it
 
 - **Tap a sculpture** to choose that layer. It sparkles and shows its name. Tap the same place again for the one beneath it.
