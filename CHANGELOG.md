@@ -1,5 +1,15 @@
 # What’s new in EVERY
 
+## 1 January 2027 · Investigate
+
+- **Investigate** in Learn and Discover offers three small experiments: predict, change one thing, count, then record what you noticed.
+- **Hidden matches**, **Count the arms** and **Reach for zero** count from the same formulas that draw the exhibits.
+- Your creation is kept and returns when you close it. Records stay in your browser. You can copy or delete them.
+
+### Corrected
+
+- **Riemann zeta** was labelled an open problem. It now says a proof was announced in November 2026 and checked by computer in Lean, that mathematicians were still working to understand it, and that no prize had been awarded as of December 2026.
+
 ## 1 January 2027 · Bridges within reach
 
 - **Connect** now sits beside + Add in Make. Join any two layers with a **Line**, a **Bridge** or a **Weave**.
