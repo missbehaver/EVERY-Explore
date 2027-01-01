@@ -257,3 +257,12 @@ Settings show the default and the range. **Reaches** is how far the shape goes f
 | Your own constellation | Real distances 0 (0–1); Star glow 1 (0.4–2). Add `"mine": [[a,b],…]`, pairs of star numbers from `night-sky.js` | -0.95 to 0.95 | -0.95 to 0.95 | 0 to 0 |
 | The whole night sky | Light up, Nothing or one of the 88 names; Lines 1 (0–1); Star glow 1 (0.4–2) | -1 to 1 | -1 to 1 | -1 to 1 |
 | Superb lyrebird | Move, one of: The whole dance, Stand still, Veil and side-step, Mohawk and hop, Slow turn; Tail up 0.25 (0–1); Tempo 1 (0.3–1.8) | -1.3 to 1 | -0.6 to 1.1 | -1 to 1 |
+| Unfurling tree fern | Unfurl 0.62 (0–1); Fronds 15 (5–24); Breeze 0.5 (0–1) | -1.1 to 1.1 | -1 to 0.6 | -1.1 to 1.1 |
+| Ghost fungus | Grow 0.85 (0.05–1); Glow 0.8 (0–1); Caps 13 (3–22) | -1.2 to 1.2 | -0.5 to 0.6 | -0.5 to 0.5 |
+| Weedy seadragons | three sliders, shown in Make | -1.2 to 1.2 | -1.2 to 0.7 | -0.6 to 0.6 |
+| Singing humpback | three sliders, shown in Make | -1.4 to 1.2 | -0.6 to 0.6 | -0.9 to 0.9 |
+| Murmuration | Birds 760 (120–1200) and two more | -1.3 to 1.3 | -1 to 0.8 | -1.3 to 1.3 |
+| Dust with two secrets | Word, one of: EVERY, WONDER, HELLO, YOU; Picture, one of: Heart, Star, Hare, Fish; Scatter 0 (0–1). Add a shadow with Lamp height 90 to read it | -1 to 1 | -0.5 to 0.5 | -1 to 1 |
+| Pendulum wave | Pendulums 15 (5–25); Swing 0.62 (0.1–1); Trails: Off, On | -0.9 to 0.9 | -1 to 1 | -1.3 to 1.3 |
+| Calabi–Yau slice | Petals 5 (2–8); Turn in 4D 0.25 (0–1); Weave 11 (5–18) | -1 to 1 | -1 to 1 | -1 to 1 |
+| Aurora australis | Storm 0.6 (0.1–1); Curtains 3 (1–5); Height 0.75 (0.3–1) | -2 to 2 | -1 to 0.9 | -1.5 to 1.4 |

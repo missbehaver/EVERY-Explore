@@ -10,7 +10,7 @@ Play an A. Draw its vibration as a wave. Let one wave move a point from side to 
 
 What happens if you change just one number?
 
-EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 134 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
+EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 143 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
 
 **[Visitor safety & privacy](safety.html)** — guidance on motion, flashing patterns, sound, microphone permissions and sharing.
 

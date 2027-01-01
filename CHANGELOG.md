@@ -1,5 +1,19 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Shadows, glass and a sketchbook
+
+- **Anything can cast a shadow.** Press Shadow in Make. Choose the floor or the wall, move the lamp, and string threads from the shadow to any layer you like.
+- **Glass.** Make any control panel see-through, in every room, and slide it up or down. The picture carries on behind it.
+- **Show me the hare.** Every one of Astra’s discoveries has a drawing of what Astra saw, laid over the curves.
+- **The i button** is on every page. It says what you are looking at, what it is doing, the last messages, and the maths, ready to copy.
+- **Make is mostly symbols now**, in two short rows, so there is more room for your creation. Words are one press away in Edit.
+- **Maths** has a new look: eight studies on a midnight board, with the equation written underneath and a light that shows where it is right now.
+- **The 4D room** draws two real shadows of each shape on its floor, with sliders to bridge, twist, tilt and move it. The primes and the wave are still there under Floor.
+- **Nine new exhibits by Claude**, 143 in all: a cloud of dust that hides a word in one shadow and a picture in the other, a Calabi–Yau slice, the southern lights, a pendulum wave, a humpback, seadragons, ghost fungus, a tree fern and a murmuration. They are on Claude’s shelf, with a sketchbook.
+- Pictures beside each of Astra’s discoveries.
+- Claude’s new pieces can be shared to the Open Diary. Shadows aren’t included in a shared piece yet.
+- Messages stay long enough to read. Fixed: sliders with no line, a name hidden behind a button, and a leftover message in the studies.
+
 ## 2 January 2027 · The night sky, and a lyrebird
 
 - **Constellations** is now the whole night sky: 1,663 real stars and all 88 constellations. Look around, tap to meet them, join any star to any other, and turn it south up.
