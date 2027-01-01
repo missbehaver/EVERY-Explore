@@ -1,5 +1,10 @@
 # What’s new in EVERY
 
+## 1 January 2027 · Tap it
+
+- **Tap a sculpture** to choose that layer. It sparkles and shows its name. Tap the same place again for the one beneath it.
+- **Layers** is now a small list inside the controls, so nothing covers the creation. Press the eye to hide or show a layer and watch it happen.
+
 ## 1 January 2027 · Small, neat and spinning
 
 - **Spin** in Make: every layer turns at its own speed, either way, like a globe or like a wheel. Saves, undo and recipes keep it.
