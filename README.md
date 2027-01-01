@@ -28,6 +28,8 @@ To play offline, download [index.html](index.html) and open the saved file in a 
 
 Drag to turn the sculpture. Pinch or scroll to travel. Open **Layers** to mix shapes, hide one and look again. Choose **Learn** for the intuition and equations. Try **Undo** if you want to backtrack.
 
+**Bridge your layers.** In **Make**, tap **Connect**. Pick two layers, then choose **Line**, **Bridge** or **Weave**. **Pull apart** spreads them so the threads can stretch, and **Threads** sets how many there are. With three or more layers, **Bridge them all** joins each to the next. Joins are saved with the scene and follow their layers when you move, turn or swap them.
+
 **Build from any angle.** Turn the sculpture to a view you like, tap **+ Add** and choose which way the new layer faces:
 
 - **Facing me** lays it flat to your eye, from the angle you see now. It stays there when you turn the sculpture.

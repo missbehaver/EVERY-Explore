@@ -1,5 +1,13 @@
 # What’s new in EVERY
 
+## 1 January 2027 · Bridges within reach
+
+- **Connect** now sits beside + Add in Make. Join any two layers with a **Line**, a **Bridge** or a **Weave**.
+- **Pull apart** spreads a pair so the threads can stretch. **Threads** sets how many there are.
+- **Bridge them all** joins each layer to the next. **Clear all joins** separates them again.
+- Joins stay with their layers through undo, saves and reloadable pictures, and when you swap an exhibit.
+- **Connect shapes** and the **Wild Studio** work as before.
+
 ## 1 January 2027 · How to explore
 
 Inspired by **Shiloh**, who showed us that new visitors could use a friendly way in. Thank you. 🤍
