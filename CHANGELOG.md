@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Every constellation has a tune
+
+- Each constellation has its **own melody**. Its stars, from south to north, are the notes from low to high, and the lines are the tune. Some tiny constellations share one.
+- On the close-up star screen, tap a star to ring it, or press **Play its melody**.
+- The ride in the night sky plays the same tunes, with a soft flute.
+
 ## 2 January 2027 · Every story, drawn in the stars
 
 - Every star story has a **drawing** that draws itself in its real place in the sky: the emu, the llama, the ship, the hand and more. They are simple outlines of our own, to help you find them.
