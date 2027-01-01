@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Lyle’s Lyreland
+
+- The garden gate is now **Lyle’s Lyreland**: a carved arbour with moving stained glass, climbing flowers, two urns and falling petals. A fairy-wren, a rosella and an echidna pop by. Fill Lyle’s bowl and he comes for a drink.
+- **Continue** on the start screen takes you back to the night sky, just as you left it, if that is where you were.
+- Star stories checked against their sources. Corrected: the llama no longer includes the Southern Cross, the ship no longer includes the compass, the bear’s den and all 14 of Lacaille’s patterns are lit, and some people and places are named more exactly. Ursa Major and Canis Major are spelled the usual way.
+
 ## 2 January 2027 · A name for everything
 
 - Pieces from Astra’s shelf show their own names, such as **Seven sails**, and say where they came from.
