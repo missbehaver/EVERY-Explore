@@ -1,5 +1,20 @@
 # What’s new in EVERY
 
+## 1 January 2027 · Room for the creation, and Claude’s notes
+
+- **Drag the handle** between the creation and the controls: down for more creation, up for more controls. Press it to tuck the controls away. Arrow keys work too.
+- Slimmer rows in Make. **Tools** is now a toolbox of pictures, each with a short explanation.
+- **What’s this?** Press **?**, then any button, and it explains itself instead of doing its job.
+- **Claude’s notes**: how each of the 13 creations is made, with exact settings. **Watch it build** adds the layers one step at a time.
+- **Recipes**: copy any creation as text, or paste one in with **Open a recipe**. Recipes are read only as names and numbers.
+- [LANDSCAPES.md](LANDSCAPES.md): a guide for people and other AIs, with the settings and size of all 130 exhibits.
+- **Ember Lake** joins the shelf, which now sits near the top of Discover.
+
+### Fixed
+
+- **Back** returns to the field note, search or book you came from.
+- Opening a field note after the Lantern Moth no longer keeps the moth’s buttons.
+
 ## 1 January 2027 · Open a book
 
 - Gallery books open onto paper pages, with a numbered contents list and a line about each exhibit.
