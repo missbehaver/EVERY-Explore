@@ -1,5 +1,17 @@
 # What’s new in EVERY
 
+## 1 January 2027 · Small, neat and spinning
+
+- **Spin** in Make: every layer turns at its own speed, either way, like a globe or like a wheel. Saves, undo and recipes keep it.
+- Buttons and panels are small by default, so the creation gets about half the screen. **Larger controls**, in Settings, makes them big again.
+- Extra shortcuts moved below the page they belong to.
+- **Astra’s shelf** and **Claude’s shelf** sit at the bottom of Discover, with new ornaments.
+
+### Fixed
+
+- Some creations from Claude’s shelf could not be saved to the Journal.
+- Recipes mixed up “Aa” and “AA” in Inheritance.
+
 ## 1 January 2027 · Room for the creation, and Claude’s notes
 
 - **Drag the handle** between the creation and the controls: down for more creation, up for more controls. Press it to tuck the controls away. Arrow keys work too.

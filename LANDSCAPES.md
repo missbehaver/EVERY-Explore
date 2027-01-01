@@ -19,6 +19,7 @@ A landscape here is not a picture of a place. It is a few mathematical shapes, e
 - **x** is right, **y** is up, **z** is toward you. `size` is 0.05 to 6.
 - `turn` is degrees around X, then Y, then Z.
 - `colour` is `#rrggbb`. Leave it out to keep the exhibit's own colours.
+- Optional: `spin` is degrees per second, −90 to 90 (gentle is 5 to 15). `spinWay` is `"globe"`, around its own up, or `"wheel"`, flat like a clock hand.
 - `camera`: yaw and pitch are in radians. Pitch 0.1 looks slightly down. Distance 4 to 5 shows a whole scene.
 
 ## The order I work in
