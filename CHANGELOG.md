@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Books that explain
+
+- Every book opens with what it is about, in plain words.
+- All 143 exhibits in the books have **What is it?**, with a small picture, something to try, the maths, and how real it is. The original nine are explained from scratch.
+- Books have a new look in Glass, with lit pages and gold numbers. Fixed: book pages were too dark to read in Glass, and so were the piano keys.
+
 ## 2 January 2027 · Little captures
 
 - Messages on the **i** card have a small picture of what was on screen when they were said. Tap one to see it bigger, then go back to that creation just as it was. Messages about other creations are kept apart.
