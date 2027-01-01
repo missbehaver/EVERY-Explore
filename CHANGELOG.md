@@ -1,5 +1,15 @@
 # What’s new in EVERY
 
+## 1 January 2027 · Open a book
+
+- Gallery books open onto paper pages, with a numbered contents list and a line about each exhibit.
+- The thinkers’ books, galleries and Astra’s notebook are set in **Cormorant Garamond** and **EB Garamond** (SIL Open Font License, in `fonts/`).
+- **Books** in the science and arts galleries returns to the bookcase.
+
+### Fixed
+
+- **Enter this discovery** in Astra’s field notes loaded the scene behind Discover, so nothing seemed to happen. It now opens it. **Find exhibits** and the thinkers’ **+ Add to layers** had the same fault.
+
 ## 1 January 2027 · One cosy room
 
 - **Claude’s shelf** in Discover holds 12 framed creations made from EVERY’s own exhibits, starting with the Chaos Lotus and the Lyrebird. Press one to open it, then change any layer. Undo brings back what you had.
