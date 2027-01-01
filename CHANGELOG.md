@@ -4,6 +4,7 @@
 
 - Each part of Astra’s shelf has its own look: two lamps for What changed?, a velvet cinema for Film picks, and an observatory for After Dark. Surprise me is a present.
 - Pages on Astra’s shelf are at the bottom now. Jump to any page, and show 24, 50, 100 or 200 at a time.
+- Astra’s shelf is tidier, so the art starts higher up. The Glass button shrinks to a faint icon after a few seconds, and goes away when the panel does.
 - The start screen is a lit doorway at night, and each choice looks like where it leads.
 
 ## 2 January 2027 · Shadows, glass and a sketchbook
