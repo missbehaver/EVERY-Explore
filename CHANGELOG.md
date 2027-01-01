@@ -1,5 +1,10 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Little captures
+
+- Messages on the **i** card have a small picture of what was on screen when they were said. Tap one to see it bigger, then go back to that creation just as it was. Messages about other creations are kept apart.
+- The **i** card in every room shows a picture of what you are looking at.
+
 ## 2 January 2027 · Themes
 
 - Each part of Astra’s shelf has its own look: two lamps for What changed?, a velvet cinema for Film picks, and an observatory for After Dark. Surprise me is a present.
