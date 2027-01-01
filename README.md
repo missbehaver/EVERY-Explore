@@ -12,6 +12,8 @@ What happens if you change just one number?
 
 EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 130 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
 
+**[Visitor safety & privacy](safety.html)** — guidance on motion, flashing patterns, sound, microphone permissions and sharing.
+
 ### Your first visit
 
 Tap **How to explore** for an 80-second introduction with captions. It starts silent, and you can close it at any time. **How to** stays with the tabs, so it is there whenever you want it. Or wander off on your own. There is no correct way to explore.
