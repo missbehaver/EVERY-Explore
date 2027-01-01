@@ -1,5 +1,10 @@
 # What’s new in EVERY
 
+## 2 January 2027 · A name for everything
+
+- Pieces from Astra’s shelf show their own names, such as **Seven sails**, and say where they came from.
+- Layered creations without a name get one, such as Silver Comet. Tap **i**, then **Rename**, to choose your own.
+
 ## 2 January 2027 · Weave the sky
 
 - **Weave**, a new panel in the night sky. Join constellations with a braid, a ribbon, lace or a coil. Change the threads, twist, width, sway and colours.
