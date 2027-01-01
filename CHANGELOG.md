@@ -5,6 +5,7 @@
 - Each constellation has its **own melody**. Its stars, from south to north, are the notes from low to high, and the lines are the tune. Some tiny constellations share one.
 - On the close-up star screen, tap a star to ring it, or press **Play its melody**.
 - The ride in the night sky plays the same tunes, with a soft flute.
+- On the **i** card, messages about other creations are now folded away under **Where you’ve been**. Tap to open it.
 
 ## 2 January 2027 · Every story, drawn in the stars
 
