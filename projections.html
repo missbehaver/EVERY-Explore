@@ -41,6 +41,7 @@ body.flight :is(header,section,#grip,nav){display:none}
 <label class="dial">Gold speed <input id="spinG" type="range" min="-90" max="90"><output id="outG"></output></label>
 <label class="dial">Aqua speed <input id="spinA" type="range" min="-90" max="90"><output id="outA"></output></label>
 <footer><select id="form" aria-label="Four-dimensional shape"></select><button id="cast">Cast shadow</button><button id="trails">Trails</button><button id="bridge">Bridge</button><button id="overlap">Overlap</button></footer>
+<label class="dial" id="threadRow" hidden>Threads <input id="threads" type="range" min="1" max="100" value="100"><output id="outT"></output></label>
 <footer><button id="gold">Pick Gold</button><button id="blue">Pick Aqua</button><button id="three">Turn in 3D</button><button id="four">Turn in 4D</button></footer>
 <label class="dial">Turn <input id="angle" type="range" min="0" max="360"><span id="deg"></span></label>
 </div>
@@ -171,15 +172,17 @@ const skies=[
 let seed=17
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
 const stars=Array.from({length:1150},()=>[rand(),rand(),rand()**5,rand()])
-let trails=false,spins=[0,0,0],zoom=1,panX=0,panY=0,lookX=0,lookY=0,push=0,paused=false,drive=0,C=[0,0,2.2],ride=true,trip=0,glide=null,mapSig='';let sky=location.hash==='#stars',views,sel,four,bridge,overlap,fly,clock,drag,depth,yaw,pitch,names,lines,trace,path,hit=[],hits=[],focus,raf
+let share=100,trails=false,spins=[0,0,0],zoom=1,panX=0,panY=0,lookX=0,lookY=0,push=0,paused=false,drive=0,C=[0,0,2.2],ride=true,trip=0,glide=null,mapSig='';let sky=location.hash==='#stars',views,sel,four,bridge,overlap,fly,clock,drag,depth,yaw,pitch,names,lines,trace,path,hit=[],hits=[],focus,raf
 const query=new URLSearchParams(location.search).get('shape')
 function reset(){
  views=[[.68,.15,-.26,.32],[.68,.15,1.24,-.42]]
- sel=0;four=false;bridge=location.hash==='#bridge';overlap=fly=trace=trails=false;spins=[0,0,0];zoom=1;panX=panY=0;lookX=lookY=0;push=0
+ sel=0;four=false;share=100;bridge=location.hash==='#bridge';overlap=fly=trace=trails=false;spins=[0,0,0];zoom=1;panX=panY=0;lookX=lookY=0;push=0
  form.value=query!==null&&poly4.list[+query]?+query:5
  depth=yaw=pitch=clock=0;names=lines=true;path=[];focus=-1;drag=null
  update()
 }
+// Spread the chosen number of threads evenly through the corners.
+const threadCount=n=>Math.max(1,Math.round(n*share/100)),threadOn=(i,n)=>{const k=threadCount(n);return Math.floor((i+1)*k/n)>Math.floor(i*k/n)}
 function update(){
  cancelAnimationFrame(raf)
  document.body.classList.toggle('flight',fly)
@@ -187,11 +190,11 @@ function update(){
  $('exit').hidden=$('map').hidden=!fly;document.querySelectorAll('.air').forEach(x=>x.hidden=!fly)
  $('mode').textContent=sky?'4D shadows':'Constellations'
  $('brand').textContent=sky?'Constellations':'4D shadows'
- $('lab').hidden=sky;$('sky').hidden=$('sources').hidden=!sky;$('undo').hidden=!trace
+ $('lab').hidden=sky;$('sky').hidden=$('sources').hidden=!sky;$('undo').hidden=!trace;$('threadRow').hidden=!bridge;{const n=poly4.get(+form.value).p.length;$('threads').value=share;$('outT').textContent=threadCount(n)+' of '+n}
  $('title').textContent=sky?$('group').value:'One shape, two shadows'
  for(const [id,on] of Object.entries({bridge,overlap,trails,gold:sel===0,blue:sel===1,three:!four,four,names,lines,trace}))$(id).setAttribute('aria-pressed',on)
  const group=skies[$('group').selectedIndex],star=group.stars[focus]
- $('hint').textContent=sky?(trace?'Tap stars in order to draw a path. Turn the sky to see it in depth.':star?star[0]+' · about '+star[3]+' light-years from Earth.':depth?'Drag to look around. Tap Earth to bring the pattern back together.':'Tap a star for its distance. Pinch to zoom. Slide Viewpoint to see how far apart they really are.'):(bridge?poly4.get(+form.value).p.length+' threads join matching corners.': 'Tap a shape, then drag to turn it. '+(four?'This turns it through 4D.':'Pinch to zoom.'))
+ $('hint').textContent=sky?(trace?'Tap stars in order to draw a path. Turn the sky to see it in depth.':star?star[0]+' · about '+star[3]+' light-years from Earth.':depth?'Drag to look around. Tap Earth to bring the pattern back together.':'Tap a star for its distance. Pinch to zoom. Slide Viewpoint to see how far apart they really are.'):(bridge?threadCount(poly4.get(+form.value).p.length)+(threadCount(poly4.get(+form.value).p.length)>1?' threads join':' thread joins')+' matching corners.': 'Tap a shape, then drag to turn it. '+(four?'This turns it through 4D.':'Pinch to zoom.'))
  showSpins();draw();if(moving()){last=performance.now();raf=requestAnimationFrame(tick)}
 }
 let last=0
@@ -295,8 +298,8 @@ function draw(){
   ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1])
  }
  if(!sky&&bridge){
-  ctx.strokeStyle='#ff4fc0';ctx.globalAlpha=Math.min(.55,5.6/Math.sqrt(raw[0].length));ctx.lineWidth=1.4*D
-  ctx.beginPath();raw[0].forEach((_,i)=>link(0,i,1,i));ctx.stroke()
+  ctx.strokeStyle='#ff4fc0';ctx.globalAlpha=Math.min(.75,5.6/Math.sqrt(threadCount(raw[0].length)));ctx.lineWidth=1.4*D
+  ctx.beginPath();raw[0].forEach((_,i)=>{if(threadOn(i,raw[0].length))link(0,i,1,i)});ctx.stroke()
  }
  sets.forEach(({edges},j)=>{
   const color=sky?'#80d6ff':j?'#00f0ff':'#ffae42',dense=edges.length>500
@@ -338,10 +341,10 @@ function draw(){
 }
 const moving=()=>fly||!paused&&((sky?spins[2]:spins[0]||spins[1]))
 // Undo and redo keep whole views, so nothing is ever lost.
-const snap=()=>JSON.stringify({sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus,form:form.value,group:$('group').selectedIndex})
+const snap=()=>JSON.stringify({share,sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus,form:form.value,group:$('group').selectedIndex})
 let past=[],future=[]
 function keep(){const now=snap();if(past.at(-1)!==now)past.push(now);if(past.length>60)past.shift();future=[]}
-function restore(t){const a=JSON.parse(t);({sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus}=a);form.value=a.form;$('group').selectedIndex=a.group;fly=false;update()}
+function restore(t){const a=JSON.parse(t);({share=100,sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus}=a);form.value=a.form;$('group').selectedIndex=a.group;fly=false;update()}
 const same=(a,b)=>{const f=t=>{const o=JSON.parse(t);if(o.spins.some(Boolean)){delete o.views;delete o.yaw}return JSON.stringify(o)};return f(a)===f(b)}
 function step(from,to){const now=snap();let t=from.pop();while(t&&same(t,now))t=from.pop();if(t){to.push(now);restore(t)}buttons()}
 function buttons(){$('back').disabled=!past.length;$('redo').disabled=!future.length;$('pause').setAttribute('aria-label',moving()?'Pause':'Play');$('pause').firstElementChild.firstElementChild.setAttribute('d',moving()?'M8 4v16M16 4v16':'M7 4l13 8-13 8z')}
@@ -376,14 +379,15 @@ action('mode',()=>{sky=!sky;history.replaceState(null,'',sky?'#stars':'#shadows'
 $('group').onchange=()=>{const g=$('group').selectedIndex;reset();$('group').selectedIndex=g;update()}
 form.onchange=()=>update()
 const held=new WeakSet(),grab=e=>{if(!held.has(e.target)){held.add(e.target);keep()}}
-for(const id of ['angle','depth','spinG','spinA','spinS'])$(id).addEventListener('change',e=>held.delete(e.target))
+for(const id of ['angle','depth','spinG','spinA','spinS','threads'])$(id).addEventListener('change',e=>held.delete(e.target))
 for(const el of [form,$('group')])el.addEventListener('pointerdown',()=>keep())
 $('angle').oninput=e=>{const v=+e.target.value;grab(e);spins[sel]=0;views[sel][four?0:2]=v*rad;update()}
+$('threads').oninput=e=>{grab(e);share=+e.target.value;update()}
 $('depth').oninput=e=>{const v=e.target.value/100;grab(e);depth=v;yaw=pitch=0;focus=-1;update()}
 for(const [id,k] of [['spinG',0],['spinA',1],['spinS',2]])$(id).oninput=e=>{let v=+e.target.value;grab(e);if(Math.abs(v)<5)v=0;spins[k]=v;if(v)paused=false;update()}
 for(const [id,v] of [['faster',1],['slower',-1]]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);ride=false;glide=null;drive=v;flightText()};b.onlostpointercapture=()=>drive=0;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){ride=false;glide=null;drive=v;flightText()}};b.onkeyup=()=>drive=0}
 // letting go always stops you
-for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,()=>{drive=0},true)
+for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>{drive=0},true);addEventListener('blur',e=>{if(e.target===window)drive=0})
 $('save').onclick=()=>{draw();const a=document.createElement('a');a.href=canvas.toDataURL();a.download='EVERY-'+(sky?$('group').value.replace(' ','-'):'shadows')+'.png';a.click()}
 const leave=t=>parent!==window?parent.postMessage('closeNight'+t,'*'):location.href='./'
 if(parent!==window)$('home').onclick=e=>{e.preventDefault();leave('')}

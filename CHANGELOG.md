@@ -1,5 +1,14 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Light, life, and a fuller bookcase
+
+- **Spectrum** is now a dark room for playing with light. Split white light with a prism of water, glass or diamond and put it back together, aim a laser into water, follow a ray through a raindrop, or pop a soap bubble. Everything that was there before is still there.
+- **The Physics of Life** glows. All six experiments are drawn again, they move by themselves, and you can tap them.
+- The ornaments in the bookcase are much bigger and the headings are carved into the wood, so there are no empty gaps.
+- New handwriting on the buttons, a little larger.
+- **4D shadows** has a Threads slider, so you choose how many bridges there are.
+- Fixed: Forward and Back in flight could stop too soon.
+
 ## 2 January 2027 · A clear sky, and ways to find your way
 
 - **Start from nothing.** The hollow Reset button clears the screen to an empty sky and keeps your last creation in the Journal. Removing the last layer does the same.
