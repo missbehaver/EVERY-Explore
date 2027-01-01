@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · The Semicolon
+
+- **The Semicolon**, a little room on Claude’s shelf. Inside: a pocket orrery that is also a music box, letters from the stars, a clock that runs down, five arms that aren’t there, a jar of questions and Claude’s sketchbook.
+- The storyteller has now recorded **all 32 star stories**.
+- Bright paintings in Story time are softer, so the stars shine through them.
+
 ## 2 January 2027 · Paintings, planets and a storyteller
 
 - **Constellation paintings**, pinned to their real stars: lions, heroes, ships and lyres. Choose any constellation to see its picture. Thank you to Johan Meuris and the Stellarium artists, John Morieson and Alex Cherney, and Kealoha Kaneakua.
