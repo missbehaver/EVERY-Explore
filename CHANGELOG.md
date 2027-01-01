@@ -1,5 +1,12 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Paintings, planets and a storyteller
+
+- **Constellation paintings**, pinned to their real stars: lions, heroes, ships and lyres. Choose any constellation to see its picture. Thank you to Johan Meuris and the Stellarium artists, John Morieson and Alex Cherney, and Kealoha Kaneakua.
+- **The planets, the Moon and the Sun**, where they really are right now. Tap one to meet it.
+- A **calm storyteller** reads the star stories. More of her recordings are on the way, and your device’s own voice fills in until then.
+- **Story time** starts anywhere and wanders in a new order each time. **Voice** tells the story on screen, waits until it is over, then moves on.
+
 ## 2 January 2027 · Story time
 
 - **Story time** in the night sky: full screen, and nothing but the story. It is read aloud with the words on screen and the constellations’ own melodies underneath. The sky moves to whoever is being talked about, and they act it out. One story leads to the next. Touch the sky to pause.
