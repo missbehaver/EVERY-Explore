@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Weave the sky
+
+- **Weave**, a new panel in the night sky. Join constellations with a braid, a ribbon, lace or a coil. Change the threads, twist, width, sway and colours.
+- Tap a thread to pluck it. With the music on, it rings.
+- The panel has its own undo and redo.
+
 ## 2 January 2027 · Someone is singing
 
 - **The garden gate**, on the Discover bookcase. Lyle the lyrebird is singing on it. Catch him dancing, then follow him in. He is shy, and warms up if you sit still, hum or leave a note. Notes stay on your device.
