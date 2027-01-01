@@ -10,7 +10,7 @@
 
 ## 1 January 2027 · How to explore
 
-Inspired by **Shiloh**, who showed us that new visitors could use a friendly way in. Thank you. 🤍
+Inspired by **Shilor**, who showed us that new visitors could use a friendly way in. Thank you. 🤍
 
 - **How to explore** on the entrance opens an 80-second film made from EVERY itself. It ends with a question: what did you notice?
 - **How to** sits with the four tabs, so it can be opened from any room. Your creation stays as you left it.
