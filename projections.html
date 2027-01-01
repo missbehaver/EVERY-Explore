@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Two shadows · EVERY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080718;color:#eeeaff;font:15px system-ui;height:100dvh;display:flex;flex-direction:column;overflow:auto}
+header,footer{display:flex;align-items:center;gap:9px;justify-content:center;padding:10px;flex-wrap:wrap}
+header{justify-content:space-between;max-width:950px;width:100%;margin:auto}a{color:#ffe2ae;text-decoration:none;padding:8px}strong{color:#d6caff;font:italic 900 21px system-ui}
+main{flex:1;min-height:240px;position:relative}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+section{padding:12px 12px max(14px,env(safe-area-inset-bottom));background:#151126;border-top:1px solid #3b3157;text-align:center}h1{font:600 24px Georgia;color:#ffdfaa;margin:0}p{line-height:1.45;max-width:570px;margin:6px auto;color:#d9d3eb}
+button,select{font:500 15px system-ui;border:1px solid #514468;color:#eeeaff;background:#28213e;border-radius:14px;padding:8px 14px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{color:#20162a;background:#ffe0a1}#bridge[aria-pressed=true]{background:#b5ffef}
+select{max-width:200px}input{accent-color:#ffda95;width:min(50vw,340px);vertical-align:middle}label{font-size:14px}
+@media(max-width:540px){footer{padding:5px 0;gap:5px}button,select{font-size:14px;padding:5px 9px}h1{font-size:21px}p{font-size:14px}select{max-width:160px}}
+</style>
+<header><strong>EVERY</strong><a href="./">Explore the museum</a></header>
+<main><canvas aria-label="Gold and turquoise views of a rotating four-dimensional shape"></canvas></main>
+<section><h1>One shape, two shadows</h1>
+<p id="hint"></p><footer><button id="bridge">Bridge</button><button id="overlap">Overlap</button><button id="spin">Spin</button><button id="reset">Reset</button></footer>
+<footer><select id="form" aria-label="Four-dimensional shape"></select><label>Turn <input id="angle" type="range" min="0" max="6283" step="1"></label></footer>
+</section><script>
+// Shared 4D wireframes for the laboratories and museum. Build each graph once.
+const poly4=(()=>{
+ const list=[],cache=new Map(),phi=(1+Math.sqrt(5))/2
+ const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+ const signs=n=>seq(1<<n,i=>seq(n,k=>i>>k&1?1:-1))
+ const axes=n=>seq(2*n,i=>seq(n,k=>k===i>>1?i%2?1:-1:0))
+ function nearest(p){
+  let min=Infinity,edges=[]
+  for(let i=0;i<p.length;i++)for(let j=0;j<i;j++){
+   let d=0
+   for(let k=0;k<p[i].length;k++)d+=(p[i][k]-p[j][k])**2
+   if(d<min-1e-8){min=d;edges=[]}
+   if(Math.abs(d-min)<1e-8)edges.push([i,j])
+  }
+  return {p,edges}
+ }
+ function register(group,name,note,make){list.push({group,name,note,make})}
+ function get(id=0){
+  if(!cache.has(id)){
+   let {p,edges}=list[id].make()
+   const scale=2/Math.max(...p.map(u=>Math.hypot(...u)))
+   cache.set(id,{p:p.map(u=>u.map(x=>x*scale)),edges})
+  }
+  return cache.get(id)
+ }
+ const regular=(name,note,f)=>register('Regular polytopes',name,note,()=>nearest(f()))
+ regular('Tesseract · 8-cell','Eight cubes meet to form a hypercube. Pick a corner and follow its four edges.',()=>signs(4))
+ regular('Pentachoron · 5-cell','Five tetrahedra. Every vertex connects directly to every other vertex.',()=>[...signs(3).filter(p=>p.reduce((a,b)=>a*b)===1).map(p=>[...p,0]),[0,0,0,Math.sqrt(5)]])
+ regular('16-cell','The dual of the tesseract. Its eight vertices lie on four perpendicular axes.',()=>axes(4))
+ regular('24-cell','Twenty-four octahedra form a regular shape with no direct three-dimensional counterpart.',()=>[...axes(4),...signs(4).map(u=>u.map(x=>x/2))])
+ regular('600-cell','Six hundred tetrahedra meet around 120 vertices. Twelve edges leave each vertex.',()=>{
+  let p=[...axes(4).map(u=>u.map(x=>2*x)),...signs(4)]
+  function perm(a,b,parity){
+   if(!b.length&&!parity)for(let s of signs(3))p.push(a.map(k=>[0,s[0],s[1]*phi,s[2]/phi][k]))
+   b.forEach((k,i)=>perm([...a,k],b.filter(x=>x!==k),(parity+i)%2))
+  }
+  perm([],[0,1,2,3],0)
+  return p
+ })
+ regular('120-cell','A honeycomb of 120 dodecahedra. Each corner sits at the centre of a tetrahedron in the dual 600-cell.',()=>{
+  const {p,edges}=get(4),near=p.map(()=>new Set()),centres=[]
+  for(let [i,j] of edges)near[i].add(j)
+  // Each descending four-clique is one tetrahedral cell.
+  near.forEach((s,i)=>{for(let j of s)for(let k of near[j])if(s.has(k))
+   for(let l of near[k])if(s.has(l)&&near[j].has(l))
+    centres.push(p[i].map((x,d)=>(x+p[j][d]+p[k][d]+p[l][d])/4))
+  })
+  return centres
+ })
+ for(let id of [0,1,2,3])for(let half of [false,true]){
+  if(id===2&&half)continue // Rectifying a 16-cell produces the existing 24-cell.
+  const name=['tesseract','5-cell','16-cell','24-cell'][id]
+  register('Cut corners',(half?'Rectified ':'Truncated ')+name,half?'Keep each edge midpoint and connect neighbours. The original corners vanish.':'Slice off each corner so that all new edges have equal length.',()=>{
+   let {p,edges}=get(id),t=half?.5:1/(2+(id===0?Math.SQRT2:1))
+   return nearest(edges.flatMap(([i,j])=>(half?[t]:[t,1-t]).map(u=>p[i].map((x,k)=>x+(p[j][k]-x)*u))))
+  })
+ }
+ for(const [m,n] of [[3,3],[3,4],[3,7],[4,6],[5,5],[5,8],[6,9],[7,11],[8,8],[8,12],[16,16]]){
+  register('Duoprisms',m+' × '+n+' duoprism','A '+m+'-gon and a '+n+'-gon turn in perpendicular planes. Each corner pairs a vertex from each polygon.',()=>{
+   const circle=(k,r)=>[Math.cos(2*Math.PI*k/r),Math.sin(2*Math.PI*k/r)].map(x=>x/Math.sin(Math.PI/r))
+   let edges=[],p=seq(m*n,k=>{
+    const i=k%m,j=Math.floor(k/m)
+    edges.push([k,j*m+(i+1)%m],[k,(k+m)%(m*n)])
+    return [...circle(i,m),...circle(j,n)]
+   })
+   return {p,edges}
+  })
+ }
+ function solid(id){
+  if(id===0)return signs(3).filter(u=>u[0]*u[1]*u[2]===1)
+  if(id===1)return signs(3)
+  if(id===2)return axes(3)
+  let p=id===4?signs(3):[]
+  for(let [a,b] of signs(2)){
+   let v=[0,a/(id===4?phi:1),b*phi]
+   for(let i=0;i<3;i++){p.push(v.slice());v.push(v.shift())}
+  }
+  return p
+ }
+ for(let prism of [true,false])for(let id=0;id<5;id++){
+  if(prism&&id===1||!prism&&id===0)continue
+  const name=['Tetrahedral','Cubic','Octahedral','Icosahedral','Dodecahedral'][id]
+  register(prism?'Solid prisms':'4D pyramids',name+(prism?' prism':' pyramid'),prism?'Two copies of a solid are separated along the fourth axis. Trace the links between matching corners.':'A three-dimensional base meets one apex outside its space. The apex edges may differ in length from the base edges.',()=>{
+   let {p,edges}=nearest(solid(id)),n=p.length
+   const r=Math.hypot(...p[0])
+   if(!prism)return {p:[...p.map(u=>[...u,-r*.4]),[0,0,0,r]],edges:[...edges,...seq(n,i=>[i,n])]}
+   return {p:[-1,1].flatMap(s=>p.map(u=>[...u,s*.65*r])),edges:[...edges,...edges.map(([i,j])=>[n+i,n+j]),...seq(n,i=>[i,i+n])]}
+  })
+ }
+ const turns=['Double rotation','XW plane','YW plane','ZW plane','Equal angles','Counter rotation']
+ function project(id,a,turn=0,tilt=0){
+  const {p,edges}=get(id)
+  const planes=turn>=1&&turn<=3?[[turn-1,3,a]]:[[0,3,a],[1,2,a*(turn===4?1:turn===5?-1:.59)]]
+  planes.push([0,2,.57+tilt],[1,3,.32])
+  const matrices=planes.map(([j,k,q])=>[j,k,Math.cos(q),Math.sin(q)])
+  return {edges,points:p.map(u=>{
+   let v=u.slice()
+   for(const [j,k,c,s] of matrices){
+    let x=v[j],y=v[k];v[j]=x*c-y*s;v[k]=x*s+y*c
+   }
+   let f=1/(3.6-v[3])
+   return [v[0]*f,v[1]*f,v[2]*f,v[3]]
+  })}
+ }
+ return {list,get,turns,project}
+})()
+
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),form=$('form')
+poly4.list.forEach(({name},i)=>form.add(new Option(name,i)))
+let a,tilt,bridge,overlap,spin,last=0,drag,stars=[]
+for(let i=1;i<640;i++)stars.push([i*.61803399%1,i*.41421356%1,(i%9+1)/10])
+function reset(){a=.68;tilt=.15;form.value=5;bridge=location.hash==='#bridge';overlap=spin=false;refresh()}
+function refresh(){
+ for(const [key,on] of Object.entries({bridge,overlap,spin}))$(key).setAttribute('aria-pressed',on)
+ $('hint').textContent=bridge?'Each violet thread joins matching corners in the two views. Drag to turn the shape or tap Overlap.':'One 4D shape seen from two angles. Drag to rotate it, then tap Bridge to connect matching corners.'
+ draw()
+}
+function draw(){
+ const w=canvas.width,h=canvas.height,m=Math.min(w,h),D=m/850
+ if(!m)return
+ $('angle').value=Math.round(a*1000)
+ const bg=ctx.createRadialGradient(w*.5,h*.5,0,w*.5,h*.5,m*.84)
+ bg.addColorStop(0,'#21113d');bg.addColorStop(1,'#060615');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
+ ctx.fillStyle='#d3caff'
+ for(const [x,y,r] of stars){ctx.globalAlpha=r*.65;ctx.fillRect(w*x,h*y,1.5*D,1.5*D)}
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter'
+ const {points,edges}=poly4.project(+form.value,a,0,tilt)
+ const wide=w>1.4*h,dx=overlap?0:wide?.24*w:.196*m,dy=overlap||wide?0:Math.min(.225*h,.32*m)
+ const scale=(overlap?.57:wide?Math.min(.58,w/h*.302):.369)*m
+ const sets=[-1,1].map((sign,j)=>points.map(([x,y,z,q])=>{
+ const r=j?1.24:-.26,b=j?-.42:.32,u=x*Math.cos(r)+z*Math.sin(r),v=z*Math.cos(r)-x*Math.sin(r)
+ return [w/2+sign*dx+scale*u,h/2+sign*dy+scale*(y*Math.cos(b)-v*Math.sin(b)),q]}))
+ if(bridge){
+  ctx.strokeStyle='#b681ff';ctx.globalAlpha=Math.min(.48,5.5/Math.sqrt(points.length));ctx.lineWidth=1.35*D
+  sets[0].forEach(([x,y],i)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...sets[1][i].slice(0,2));ctx.stroke()})
+ }
+ sets.forEach((s,j)=>{
+ const color=j?'#32dfeb':'#ff9546';ctx.strokeStyle=color
+ const dense=edges.length>500
+ for(const [size,alpha] of [[6,.047],[1.35,.76]]){
+ ctx.lineWidth=size*D
+ for(const [i,k] of edges){const [x,y,f]=s[i],[X,Y,F]=s[k];ctx.globalAlpha=alpha*(dense?.56:.91)*(.76+(f+F)*.055);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}}
+ for(const [x,y,q] of s)for(const [r,t] of [[7,.075],[3.6,.26],[1.7,1]]){ctx.fillStyle=r<2?(j?'#adfffd':'#fff4c7'):color;ctx.globalAlpha=t;ctx.beginPath();ctx.arc(x,y,r*D*(1+q*.14)*(dense?.83:1),0,7);ctx.fill()}
+ })
+ ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1
+}
+function size(){const d=Math.min(2,devicePixelRatio);canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);draw()}
+$('bridge').onclick=()=>{bridge=!bridge;refresh()}
+$('overlap').onclick=()=>{overlap=!overlap;refresh()}
+$('reset').onclick=reset
+form.onchange=draw
+$('angle').oninput=e=>{spin=false;a=e.target.value/1000;refresh()}
+function frame(t){if(!spin)return;a=(a+Math.min(50,t-last)*.00038)%6.283;last=t;draw();requestAnimationFrame(frame)}
+$('spin').onclick=()=>{spin=!spin;refresh();if(spin){last=performance.now();requestAnimationFrame(frame)}}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,tilt];spin=false;refresh()}
+canvas.onpointermove=e=>{if(!drag)return;a=(drag[2]+(e.clientX-drag[0])*.01+62.83)%6.283;tilt=drag[3]+(e.clientY-drag[1])*.01;draw()}
+canvas.onlostpointercapture=()=>drag=null
+reset();new ResizeObserver(size).observe(canvas)
+</script></html>
