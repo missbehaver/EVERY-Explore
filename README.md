@@ -26,6 +26,14 @@ To play offline, download [index.html](index.html) and open the saved file in a 
 
 Drag to turn the sculpture. Pinch or scroll to travel. Open **Layers** to mix shapes, hide one and look again. Choose **Learn** for the intuition and equations. Try **Undo** if you want to backtrack.
 
+**Build from any angle.** Turn the sculpture to a view you like, tap **+ Add** and choose which way the new layer faces:
+
+- **Facing me** lays it flat to your eye, from the angle you see now. It stays there when you turn the sculpture.
+- **Original plane** puts it on the front plane, as before.
+- **Custom** opens sliders to turn it on X, Y and Z.
+
+Layers at different angles pass through each other in one three-dimensional sculpture. To change a layer later, open **Make → Angle**. **Back to front** slides it along the direction it faces. **Original plane** resets it. Angles are saved in your journal, checkpoints and reloadable pictures. Suggested by u/mazes_and_roses on Reddit.
+
 The electrostatics machine is a proposed design illustrated with an original schematic. It does not predict voltage or establish that the device works. The field lab uses a separate two-point-charge model. For background, see [OpenStax University Physics, volume 2](https://openstax.org/details/books/university-physics-volume-2) and [Texas A&M’s demonstration of a different electrostatic machine](https://plc.tamu.edu/demo/wimshurst-generator-and-franklins-bells/).
 
 ### Keep your discoveries private
@@ -34,6 +42,8 @@ The electrostatics machine is a proposed design illustrated with an original sch
 
 **Save picture** opens Capture with the artwork alone. Check the preview before sharing. **Save reloadable picture** embeds the scene, title and note inside the PNG. Keep the original file to reopen it, up to 64 layers and 20 MB.
 
-The museum processes local music and microphone input in your browser and includes no analytics tracker. Microphone use requires permission. A hosted visit connects to the web host. Opening an external reference or loading an embedded YouTube video contacts another service. The Bookshelf lists individual image sources.
+The museum processes local music and microphone input in your browser. The hosted site uses Cloudflare Web Analytics to count visits. Microphone use requires permission. A hosted visit connects to the web host. Opening an external reference or loading an embedded YouTube video contacts another service. The Bookshelf lists individual image sources.
+
+See [what’s new](CHANGELOG.md).
 
 *What did you notice?*
