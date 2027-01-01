@@ -1,5 +1,13 @@
 # What’s new in EVERY
 
+## 1 January 2027 · Real wood, and ivy
+
+- The bookcase is now wooden: walnut behind, oak shelves, and each name on the front edge of its shelf. It takes about half the space.
+- Ivy grows along the frame when you first open it, then sways. With reduced motion it stays still.
+- Two hollow buttons up top: **Reset** keeps your creation in the Journal and then starts fresh, and **Save to Journal** keeps it in one tap.
+- **4D shadows** has clear **Gold**, **Aqua** and **Both** buttons to start and stop each spin. The top button starts or pauses them together.
+- More controls and the Journal are much tighter.
+
 ## 1 January 2027 · A spaceship and a neon lab
 
 - **Constellations** is now seen through a ship’s window. **4D shadows** and the **4D lab** are neon.

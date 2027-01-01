@@ -27,6 +27,7 @@ footer{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 6px
 details{margin:4px;text-align:left;max-width:620px;margin-inline:auto}summary{cursor:pointer;color:var(--dim);padding:4px 0;text-align:center}details p{font-size:14px;color:var(--ink)}a{color:var(--glow)}
 nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:7px;padding:4px 4px max(5px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}nav button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px;padding:3px 0;font:600 13px system-ui;background:none!important;border:0;box-shadow:none!important;clip-path:none!important;color:var(--ink)!important}nav svg{width:27px;height:25px}
 body.flight :is(header,section,#grip,nav){display:none}
+.go button{flex:1 1 0;max-width:150px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;white-space:nowrap}#goSky{max-width:220px}.go svg{width:17px;height:17px;fill:currentColor}.go button.on{background:var(--glow);color:#03101c;border-color:var(--glow)}#goGold.on{background:#ffb35e;border-color:#ffb35e}#goBoth.on{background:var(--hot);border-color:var(--hot)}
 @media(min-width:851px){body{max-width:1500px;margin:auto}section{max-height:34dvh}}
 @media(max-height:480px){nav{display:none}header{padding-block:3px}section{max-height:44dvh}}
 @media(prefers-reduced-motion:reduce){body[data-room=shadows] #brand{animation:none}}
@@ -36,18 +37,20 @@ body.flight :is(header,section,#grip,nav){display:none}
 <div id="grip" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize the controls"><i></i></div>
 <section><h1 id="title">One shape, two shadows</h1><p id="hint" aria-live="polite"></p>
 <div id="lab">
+<footer class="go"><button id="goGold">Gold</button><button id="goAqua">Aqua</button><button id="goBoth">Both</button></footer>
+<label class="dial">Gold speed <input id="spinG" type="range" min="-90" max="90"><output id="outG"></output></label>
+<label class="dial">Aqua speed <input id="spinA" type="range" min="-90" max="90"><output id="outA"></output></label>
 <footer><select id="form" aria-label="Four-dimensional shape"></select><button id="cast">Cast shadow</button><button id="trails">Trails</button><button id="bridge">Bridge</button><button id="overlap">Overlap</button></footer>
-<footer><button id="gold">Gold</button><button id="blue">Aqua</button><button id="three">Turn in 3D</button><button id="four">Turn in 4D</button></footer>
+<footer><button id="gold">Pick Gold</button><button id="blue">Pick Aqua</button><button id="three">Turn in 3D</button><button id="four">Turn in 4D</button></footer>
 <label class="dial">Turn <input id="angle" type="range" min="0" max="360"><span id="deg"></span></label>
-<label class="dial">Gold spin <input id="spinG" type="range" min="-90" max="90"><output id="outG"></output></label>
-<label class="dial">Aqua spin <input id="spinA" type="range" min="-90" max="90"><output id="outA"></output></label>
 </div>
 <div id="sky" hidden>
+<footer class="go"><button id="goSky">Spin</button></footer>
+<label class="dial">Speed <input id="spinS" type="range" min="-90" max="90"><output id="outS"></output></label>
 <footer><select id="group" aria-label="Star pattern"><option>Southern Cross</option><option>Orion</option></select><button id="earth">From Earth</button><button id="side">From the side</button><button id="lines">Lines</button><button id="names">Names</button><button id="trace">Draw my own</button><button id="undo" hidden>Undo line</button></footer>
 <label class="dial">Viewpoint <input type="range" id="depth" min="0" max="100" value="0"><span>Side</span></label>
-<label class="dial">Spin <input id="spinS" type="range" min="-90" max="90"><output id="outS"></output></label>
 </div>
-<footer><button id="fly">Fly inside</button><button id="still">Stop spin</button><button id="save">Save picture</button><button id="reset">Reset</button><button id="mode">Constellations</button></footer>
+<footer><button id="fly">Fly inside</button><button id="save">Save picture</button><button id="reset">Reset</button><button id="mode">Constellations</button></footer>
 <details id="sources" hidden><summary>How the star map works</summary><p>Earth shows sky directions, north up. Side reveals depth using approximate distances in light-years. The slider blends the two views. Lines are imagined and background stars are decorative. Positions and distance estimates from the star lists for <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_stars_in_Crux">Crux</a> and <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_stars_in_Orion">Orion</a>.</p></details>
 </section>
 <nav aria-label="EVERY"><button type="button" data-tab="0"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><path d="M40 64v8M24 76h32" stroke="#a86b32" stroke-width="5" stroke-linecap="round"/><path d="M17 50A28 28 0 1 0 50 8" fill="none" stroke="#ffd889" stroke-width="3.5"/><circle cx="40" cy="36" r="23" fill="#4a8fd0"/><path d="M26 26c6-7 14-3 12 3s-9 3-10 9-7 1-7-4 2-6 5-8zM45 40c6-4 14-1 13 4s-7 10-12 9-6-10-1-13zM44 17c4 0 9 3 10 6s-8 3-10-1-2-5 0-5z" fill="#7fd6a0"/></svg>Discover</button><button type="button" data-tab="1"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><path d="M40 6l30 16v34L40 74 10 56V22z" fill="#d99a5b"/><path d="M40 6l30 16-30 17L10 22z" fill="#ffdfa0"/><path d="M40 39v35l30-18V22z" fill="#b9733f"/></svg>Make</button><button type="button" data-tab="2"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><rect x="14" y="44" width="52" height="28" rx="4" fill="#c65a7c"/><path d="M14 54h52" stroke="#ffd889" stroke-width="2.5"/><path d="M66 58h7v-8" stroke="#ffd889" stroke-width="3" fill="none"/><path d="M14 44l6-26h40l6 26" fill="#8a3557"/><path d="M34 40V23l14-4v17" stroke="#ffe9a8" stroke-width="3" fill="none"/><ellipse cx="31" cy="40" rx="5" ry="3.6" fill="#ffe9a8"/><ellipse cx="45" cy="36" rx="5" ry="3.6" fill="#ffe9a8"/><path d="M18 72v4M62 72v4" stroke="#8a3557" stroke-width="5"/></svg>Play</button><button type="button" data-tab="3"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><g transform="rotate(0 14.5 76)"><rect x="8" y="20" width="13" height="56" rx="2.5" fill="#c65a7c"/><path d="M10 29h9M10 33h9M10 68h9" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(0 27.5 76)"><rect x="22" y="28" width="11" height="48" rx="2.5" fill="#5b7fd6"/><path d="M24 37h7M24 41h7M24 68h7" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(0 41 76)"><rect x="34" y="14" width="14" height="62" rx="2.5" fill="#4f9a7a"/><path d="M36 23h10M36 27h10M36 68h10" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(0 54 76)"><rect x="49" y="24" width="10" height="52" rx="2.5" fill="#e0a040"/><path d="M51 33h6M51 37h6M51 68h6" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(9 66.5 76)"><rect x="61" y="30" width="11" height="46" rx="2.5" fill="#8d5bd6"/><path d="M63 39h7M63 43h7M63 68h7" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g></svg>Library</button><button type="button" data-tab="4"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><path d="M40 76V18" stroke="#a86b32" stroke-width="6" stroke-linecap="round"/><path d="M18 14h38l10 9-10 9H18z" fill="#ffd889"/><path d="M62 38H26l-10 9 10 9h36z" fill="#7dffd0"/><path d="M28 23h20M34 47h20" stroke="#33192b" stroke-width="3.5" stroke-linecap="round"/><path d="M24 76h32" stroke="#5fc98a" stroke-width="6" stroke-linecap="round"/></svg>How to</button></nav>
@@ -188,7 +191,7 @@ function update(){
  $('title').textContent=sky?$('group').value:'One shape, two shadows'
  for(const [id,on] of Object.entries({bridge,overlap,trails,gold:sel===0,blue:sel===1,three:!four,four,names,lines,trace}))$(id).setAttribute('aria-pressed',on)
  const group=skies[$('group').selectedIndex],star=group.stars[focus]
- $('hint').textContent=sky?(trace?'Tap stars in order to draw a path. Turn the sky to see it in depth.':star?star[0]+' · about '+star[3]+' light-years from Earth.':depth?'Drag to look around. Tap Earth to bring the pattern back together.':'Tap a star for its distance. Pinch to zoom. Slide Viewpoint to see how far apart they really are.'):(bridge?poly4.get(+form.value).p.length+' threads join matching corners. ': 'Tap a shape to choose it, then drag to turn it. ')+(four?'4D turns through the fourth axis.':'Two fingers move and zoom.')
+ $('hint').textContent=sky?(trace?'Tap stars in order to draw a path. Turn the sky to see it in depth.':star?star[0]+' · about '+star[3]+' light-years from Earth.':depth?'Drag to look around. Tap Earth to bring the pattern back together.':'Tap a star for its distance. Pinch to zoom. Slide Viewpoint to see how far apart they really are.'):(bridge?poly4.get(+form.value).p.length+' threads join matching corners.': 'Tap a shape, then drag to turn it. '+(four?'This turns it through 4D.':'Pinch to zoom.'))
  showSpins();draw();if(moving()){last=performance.now();raf=requestAnimationFrame(tick)}
 }
 let last=0
@@ -320,10 +323,12 @@ function keep(){const now=snap();if(past.at(-1)!==now)past.push(now);if(past.len
 function restore(t){const a=JSON.parse(t);({sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus}=a);form.value=a.form;$('group').selectedIndex=a.group;fly=false;update()}
 const same=(a,b)=>{const f=t=>{const o=JSON.parse(t);if(o.spins.some(Boolean)){delete o.views;delete o.yaw}return JSON.stringify(o)};return f(a)===f(b)}
 function step(from,to){const now=snap();let t=from.pop();while(t&&same(t,now))t=from.pop();if(t){to.push(now);restore(t)}buttons()}
-function buttons(){$('back').disabled=!past.length;$('redo').disabled=!future.length;$('pause').setAttribute('aria-label',paused?'Play':'Pause');$('pause').firstElementChild.firstElementChild.setAttribute('d',paused?'M7 4l13 8-13 8z':'M8 4v16M16 4v16')}
+function buttons(){$('back').disabled=!past.length;$('redo').disabled=!future.length;$('pause').setAttribute('aria-label',moving()?'Pause':'Play');$('pause').firstElementChild.firstElementChild.setAttribute('d',moving()?'M8 4v16M16 4v16':'M7 4l13 8-13 8z')}
 $('back').onclick=()=>step(past,future);$('redo').onclick=()=>step(future,past)
-$('pause').onclick=()=>{paused=!paused;update();buttons()}
-function showSpins(){for(const [id,out,k] of [['spinG','outG',0],['spinA','outA',1],['spinS','outS',2]]){const v=spins[k];$(id).value=v;$(out).textContent=v?Math.abs(v)+'° '+(v>0?'›':'‹'):'Still';$(id).setAttribute('aria-valuetext',v?Math.abs(v)+' degrees a second':'Still')}$('still').disabled=!spins.some(Boolean)
+$('pause').onclick=()=>{if(moving())paused=true;else{paused=false;if(!fly&&!(sky?spins[2]:spins[0]||spins[1])){keep();spinIt(sky?[2]:[0,1],true)}}update();buttons()}
+function showSpins(){for(const [id,out,k] of [['spinG','outG',0],['spinA','outA',1],['spinS','outS',2]]){const v=spins[k];$(id).value=v;$(out).textContent=v?Math.abs(v)+'° '+(v>0?'›':'‹'):'Still';$(id).setAttribute('aria-valuetext',v?Math.abs(v)+' degrees a second':'Still')}
+ const on=k=>!!spins[k]&&!paused,face=(id,name,go)=>{const b=$(id);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(go?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')+'"/></svg>'+name;b.setAttribute('aria-label',(go?'Stop ':'Spin ')+name.toLowerCase());b.classList.toggle('on',go)}
+ face('goGold','Gold',on(0));face('goAqua','Aqua',on(1));face('goBoth','Both',on(0)&&on(1));face('goSky','Spin the stars',on(2))
  $('read').textContent=sky?'ZOOM '+zoom.toFixed(1)+'×'+(depth?'  ·  VIEW '+Math.round(depth*100)+'% SIDE':'  ·  VIEW FROM EARTH'):(sel?'AQUA':'GOLD')+' SELECTED  ·  ZOOM '+zoom.toFixed(1)+'×';buttons()}
 function action(id,fn){$(id).onclick=()=>{keep();fn();update()}}
 action('gold',()=>sel=0);action('blue',()=>sel=1)
@@ -335,9 +340,13 @@ action('lines',()=>{trace=false;lines=!lines})
 action('names',()=>names=!names)
 action('trace',()=>{trace=!trace;focus=-1})
 action('undo',()=>path.pop())
-action('earth',()=>{depth=yaw=pitch=panX=panY=0;zoom=1;spins[2]=0})
+action('earth',()=>{depth=yaw=pitch=panX=panY=0;zoom=1;if(spins[2]){speed[2]=spins[2];spins[2]=0}})
 action('side',()=>{depth=1;yaw=pitch=0})
-action('still',()=>spins=[0,0,0]);action('reset',()=>{const s=sky;reset();sky=s})
+const speed=[24,-24,16]
+function spinIt(list,go){for(const k of list){if(go){if(!spins[k])spins[k]=speed[k]}else if(spins[k]){speed[k]=spins[k];spins[k]=0}}if(go)paused=false}
+const run=(id,list)=>action(id,()=>{if(paused){list.forEach(k=>spins[k]||=speed[k]);[0,1,2].forEach(k=>{if(!list.includes(k)&&spins[k]){speed[k]=spins[k];spins[k]=0}});paused=false}else spinIt(list,!list.every(k=>spins[k]))})
+run('goGold',[0]);run('goAqua',[1]);run('goBoth',[0,1]);run('goSky',[2])
+action('reset',()=>{const s=sky;reset();sky=s})
 action('mode',()=>{sky=!sky;history.replaceState(null,'',sky?'#stars':'#shadows');reset()})
 $('group').onchange=()=>{const g=$('group').selectedIndex;reset();$('group').selectedIndex=g;update()}
 form.onchange=()=>update()
