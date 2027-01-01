@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 1 January 2027 · One cosy room
+
+- **Claude’s shelf** in Discover holds 12 framed creations made from EVERY’s own exhibits, starting with the Chaos Lotus and the Lyrebird. Press one to open it, then change any layer. Undo brings back what you had.
+- The bookcase theme now runs through Make, Play, the galleries, the pop-ups and the tabs. Exhibits along the top of Make are small books.
+- A lyrebird sits in Make and a cat sleeps on the piano.
+
 ## 1 January 2027 · The bookcase
 
 - **Discover** and **Library** are now a bookcase. Every room has its own ornament, with its name underneath.
