@@ -1,5 +1,16 @@
 # What’s new in EVERY
 
+## 1 January 2027 · How to explore
+
+Inspired by **Shiloh**, who showed us that new visitors could use a friendly way in. Thank you. 🤍
+
+- **How to explore** on the entrance opens an 80-second film made from EVERY itself. It ends with a question: what did you notice?
+- **How to** sits with the four tabs, so it can be opened from any room. Your creation stays as you left it.
+- Captions are part of the picture. The same steps are written underneath.
+- It starts silent. With reduced motion switched on, it waits for you to press play.
+- New visitors see one quiet invitation to watch or explore alone. It does not come back.
+- The video loads only when someone opens it.
+
 ## 1 January 2027 · Layers at any angle
 
 Inspired by **u/mazes_and_roses** on Reddit, EVERY’s first community feedback. They asked to place layers from the angle they were viewing the structure. Thank you. 🤍

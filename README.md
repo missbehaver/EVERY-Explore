@@ -14,7 +14,9 @@ EVERY is an interactive museum of sound, geometry, nature and the universe. Expl
 
 ### Your first visit
 
-To play offline, download [index.html](index.html) and open the saved file in a browser. GitHub’s file viewer shows the source.
+Tap **How to explore** for an 80-second introduction with captions. It starts silent, and you can close it at any time. **How to** stays with the tabs, so it is there whenever you want it. Or wander off on your own. There is no correct way to explore.
+
+To play offline, download [index.html](index.html) and open the saved file in a browser. The introduction video needs a connection or the `media` folder. Without it, the written steps open instead. GitHub’s file viewer shows the source.
 
 - **Museum → Follow A4** takes you from one piano key through harmonics, geometry, ripples, light and the mathematics of waves.
 - **Museum → Electrostatics** lets you turn a model sphere, see charge separation and move a probe around two charges. Change one sign and check the midpoint. Can the electric field vanish while both charges are still there?
