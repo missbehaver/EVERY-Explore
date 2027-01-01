@@ -1,5 +1,12 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Read me the sky
+
+- **Read to me**: the star stories, out loud, in your device’s own voice. Turn on **Voice** and go for a ride, and after a little ding it reads a story from each place you reach.
+- Five more stories, all about the Northern Crown: from Greece, Wales, Arabic-speaking astronomers, the Cree and the Shawnee.
+- Each story now shows what **other people saw** in the same stars. Lyra is a lyre to the Greeks, and Neilloan the malleefowl to the Boorong people of Victoria.
+- Drawings corrected against the stars: several animals now face the right way, the bull’s horns reach its two horn stars, the moose’s antlers are on Cassiopeia, and Neilloan’s kicking foot is on Vega.
+
 ## 2 January 2027 · Every constellation has a tune
 
 - Each constellation has its **own melody**. Its stars, from south to north, are the notes from low to high, and the lines are the tune. Some tiny constellations share one.
