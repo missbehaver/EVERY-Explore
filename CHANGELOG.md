@@ -1,5 +1,14 @@
 # What’s new in EVERY
 
+## 1 January 2027 · A spaceship and a neon lab
+
+- **Constellations** is now seen through a ship’s window. **4D shadows** and the **4D lab** are neon.
+- Those rooms now move like the rest: one finger turns, two fingers move and zoom. They have undo, redo, pause, the drag handle and the tabs.
+- **Gold spin** and **Aqua spin** are separate. Tap a shape to choose it. Drag to look around while flying, and hold Forward or Back.
+- In the 4D lab the creation comes first, with its buttons in slim rows underneath.
+- Field notes and the journal use plain handwriting, easier to read. Fonts: Orbitron and Patrick Hand (SIL Open Font License, in `fonts/`).
+- The glitch effect is small and stays still with reduced motion.
+
 ## 1 January 2027 · Tap it
 
 - **Tap a sculpture** to choose that layer. It sparkles and shows its name. Tap the same place again for the one beneath it.

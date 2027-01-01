@@ -1,37 +1,56 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Two shadows · EVERY</title><meta property="og:type" content="website"><meta property="og:site_name" content="EVERY"><meta property="og:title" content="One shape, two shadows · EVERY"><meta property="og:description" content="One four-dimensional shape seen from two angles. Rotate it, then build 600 bridges between its corners."><meta property="og:image" content="https://missbehaver.github.io/EVERY-Explore/media/two-shadows.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A gold and a blue wireframe of the same shape, joined by purple threads"><meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080718;color:#eeeaff;font:15px system-ui;height:100dvh;display:flex;flex-direction:column;overflow:auto}
-header,footer{display:flex;align-items:center;gap:9px;justify-content:center;padding:10px;flex-wrap:wrap}
-header{justify-content:space-between;max-width:950px;width:100%;margin:auto}a{color:#ffe2ae;text-decoration:none;padding:8px}strong{color:#d6caff;font:italic 900 21px system-ui}
-main{flex:1;min-height:240px;position:relative}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
-section{padding:12px 12px max(14px,env(safe-area-inset-bottom));background:#151126;border-top:1px solid #3b3157;text-align:center}h1{font:600 24px Georgia;color:#ffdfaa;margin:0}p{line-height:1.45;max-width:570px;margin:6px auto;color:#d9d3eb}
-button,select{font:500 15px system-ui;border:1px solid #514468;color:#eeeaff;background:#28213e;border-radius:14px;padding:8px 14px;min-height:44px;cursor:pointer}
-button[aria-pressed=true]{color:#20162a;background:#ffe0a1}#bridge[aria-pressed=true]{background:#b5ffef}
-select{max-width:200px}input{accent-color:#ffda95;width:min(50vw,340px);vertical-align:middle}label{font-size:14px}
-@media(max-width:540px){footer{padding:5px 0;gap:5px}button,select{font-size:14px;padding:5px 9px}h1{font-size:21px}p{font-size:14px}select{max-width:160px}}
+/* Orbitron, SIL Open Font License 1.1. See fonts/ in the repository. */
+@font-face{font-family:Orbitron;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{--ink:#dff6ff;--dim:#a9c4dd;--line:#3d7fae;--glow:#63d8ff;--hot:#ffd889;--panel:#071426;--btn:#0e2540;margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#03060f;color:var(--ink);font:15px/1.4 system-ui}
+body[data-room=shadows]{--ink:#eafcff;--dim:#b9b0e6;--line:#ff2fa8;--glow:#00f0ff;--hot:#f9f002;--panel:#0b0618;--btn:#1a0b33}
+button,select{font:600 13.5px/1.2 system-ui;color:var(--ink);background:var(--btn);border:1px solid var(--line);min-height:36px;padding:5px 12px;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,#grip:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+body[data-room=stars] :is(button,select){border-radius:18px;box-shadow:inset 0 1px #ffffff26,0 0 9px #2b8fd044}body[data-room=shadows] :is(button,select){border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 12px #ff2fa833}
+button[aria-pressed=true]{background:var(--glow);color:#03101c;border-color:var(--glow)}#gold[aria-pressed=true]{background:#ffb35e;border-color:#ffb35e}button:disabled{opacity:.35}
+header{flex:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:max(7px,env(safe-area-inset-top)) 9px 7px}header button,#home{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center}#home{color:var(--hot);text-decoration:none;font-size:24px}header div{display:flex;gap:5px}header svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}body[data-room=stars] header button{border-radius:50%}
+#brand{justify-self:center;font:600 clamp(13px,4.3vw,20px)/1.1 Orbitron,system-ui;letter-spacing:.06em;text-align:center;color:var(--ink);text-shadow:0 0 12px var(--glow)}
+body[data-room=shadows] #brand{text-transform:uppercase;text-shadow:1.5px 0 #ff2fa8,-1.5px 0 #00f0ff;animation:glitch 7s steps(1) infinite}@keyframes glitch{0%,92%,100%{transform:none;text-shadow:1.5px 0 #ff2fa8,-1.5px 0 #00f0ff}93%{transform:translateX(-2px);text-shadow:4px 0 #ff2fa8,-4px 0 #00f0ff}95%{transform:translateX(2px) skewX(-6deg);text-shadow:-3px 0 #ff2fa8,3px 0 #f9f002}97%{transform:translateX(-1px);text-shadow:2px 1px #ff2fa8,-2px -1px #00f0ff}}
+main{flex:1;min-height:90px;position:relative;margin:0 7px;overflow:hidden;background:#02040b}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+/* the ship's window */
+body[data-room=stars] main{border:5px solid #31485f;border-radius:30px;box-shadow:0 0 0 1px #7fa6c4,inset 0 0 0 2px #0a1624,0 0 24px #2b8fd055}body[data-room=stars] main::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:24px;background:linear-gradient(118deg,#ffffff14 0 11%,#0000 11.5% 15%,#ffffff0b 15.5% 19%,#0000 19.5%);box-shadow:inset 0 0 46px #000c}
+body[data-room=stars] main::after{content:"";position:absolute;inset:11px;z-index:2;pointer-events:none;--c:#63d8ffaa;background:linear-gradient(var(--c),var(--c)) 0 0/22px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 22px,linear-gradient(var(--c),var(--c)) 100% 0/22px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 22px,linear-gradient(var(--c),var(--c)) 0 100%/22px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 22px,linear-gradient(var(--c),var(--c)) 100% 100%/22px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 22px;background-repeat:no-repeat}
+/* the neon screen */
+body[data-room=shadows] main{border:2px solid #ff2fa8;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}body[data-room=shadows] main::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000038 2px 3px),linear-gradient(135deg,#ff2fa8 0 13px,#0000 14px),linear-gradient(-45deg,#ff2fa8 0 13px,#0000 14px)}
+#read{position:absolute;left:20px;bottom:14px;z-index:3;font:600 11px/1.5 Orbitron,system-ui;letter-spacing:.05em;color:var(--glow);pointer-events:none;text-shadow:0 1px 3px #000}
+#exit{position:absolute;right:16px;top:14px;z-index:4}.air{position:absolute;right:16px;bottom:14px;z-index:4;display:grid;gap:7px}
+#grip{flex:none;height:17px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;position:relative}#grip::after{content:"";position:absolute;inset:-9px 20%}#grip i{width:64px;height:5px;border-radius:9px;background:var(--glow);box-shadow:0 0 8px var(--glow)}
+section{flex:none;max-height:36dvh;overflow:auto;margin:0 7px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);text-align:center}body[data-room=stars] section{border-radius:20px;background:linear-gradient(#0c2038,#071426)}body[data-room=shadows] section{background:linear-gradient(90deg,#00f0ff0d 1px,#0000 1px) 0 0/18px 18px,linear-gradient(#00f0ff0d 1px,#0000 1px) 0 0/18px 18px,#0b0618}
+body.tucked section{display:none}#hint{margin:0 auto 6px;max-width:620px;color:var(--dim);font-size:14px;line-height:1.35;min-height:0}h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:0 0 6px}select{max-width:170px}
+.dial{display:grid;grid-template-columns:86px 1fr 62px;gap:8px;align-items:center;max-width:560px;margin:3px auto;text-align:left;font-size:13.5px}.dial output,.dial span{text-align:right;color:var(--hot);font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:26px;margin:0;accent-color:var(--glow)}
+details{margin:4px;text-align:left;max-width:620px;margin-inline:auto}summary{cursor:pointer;color:var(--dim);padding:4px 0;text-align:center}details p{font-size:14px;color:var(--ink)}a{color:var(--glow)}
+nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:7px;padding:4px 4px max(5px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--panel)}nav button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px;padding:3px 0;font:600 13px system-ui;background:none!important;border:0;box-shadow:none!important;clip-path:none!important;color:var(--ink)!important}nav svg{width:27px;height:25px}
+body.flight :is(header,section,#grip,nav){display:none}
+@media(min-width:851px){body{max-width:1500px;margin:auto}section{max-height:34dvh}}
+@media(max-height:480px){nav{display:none}header{padding-block:3px}section{max-height:44dvh}}
+@media(prefers-reduced-motion:reduce){body[data-room=shadows] #brand{animation:none}}
 </style>
-<style>
-[hidden]{display:none!important}body{background:#080718}header{margin:0 auto;padding:5px 10px}footer{padding:4px;gap:6px}section{padding:10px 4px max(10px,env(safe-area-inset-bottom))}main{min-height:260px}button,select{padding:6px 10px}#mode{color:#aafdec}#exit{position:absolute;top:10px;right:10px}#hint{min-height:2.9em;margin:5px auto;padding:0 10px}#gold[aria-pressed=true]{background:#ffce85}#blue[aria-pressed=true]{background:#82f4fc}#cast{border-color:#ffc981;color:#ffdfa9}#tip{font-size:12px;color:#cbc2dc}#sky label{display:block}details{margin:5px}summary{cursor:pointer;color:#afa4d1;font-size:13px}a{text-decoration:underline}
-@media(max-width:490px){button,select{font-size:13px;padding:6px 8px}footer{gap:4px}input{width:35vw}strong{font-size:17px}header{gap:3px}header a{font-size:13px}}
-@media(max-height:530px) and (orientation:landscape){body{display:grid;grid-template-columns:1fr 46%;grid-template-rows:auto 1fr}header{grid-column:1/3}section{overflow:auto}main{min-height:0}body.flight main{grid-area:1/1/3/3}}
-@media(max-width:400px){#form{max-width:36vw}}@media(max-height:690px) and (orientation:portrait){main{min-height:185px}footer{padding:2px}}
-</style>
-<header><a href="./" id="home">‹ EVERY</a><strong id="brand">4D shadows</strong><button id="mode">Constellations</button></header>
-<main><canvas aria-label="Drag to rotate the scene"></canvas><button id="exit" hidden>Exit flight</button></main>
+<header><a href="./" id="home" aria-label="Back to EVERY">‹</a><strong id="brand">4D shadows</strong><div><button id="back" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16"/></svg></button></div></header>
+<main><canvas aria-label="Drag with one finger to turn. Use two fingers to move and zoom."></canvas><div id="read" aria-hidden="true"></div><button id="exit" hidden>Exit flight</button><div class="air" hidden><button id="faster">Forward</button><button id="slower">Back</button></div></main>
+<div id="grip" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize the controls"><i></i></div>
 <section><h1 id="title">One shape, two shadows</h1><p id="hint" aria-live="polite"></p>
 <div id="lab">
-<footer><select id="form" aria-label="Four-dimensional shape"></select><button id="cast">Cast shadow</button><button id="trails">Trails</button></footer>
-<footer><button id="gold">Gold</button><button id="blue">Aqua</button><button id="bridge">Bridge</button><button id="overlap">Overlap</button></footer>
-<footer><button id="three">3D</button><button id="four">4D</button><label>Turn <input id="angle" type="range" min="0" max="360"></label><span id="deg"></span></footer>
+<footer><select id="form" aria-label="Four-dimensional shape"></select><button id="cast">Cast shadow</button><button id="trails">Trails</button><button id="bridge">Bridge</button><button id="overlap">Overlap</button></footer>
+<footer><button id="gold">Gold</button><button id="blue">Aqua</button><button id="three">Turn in 3D</button><button id="four">Turn in 4D</button></footer>
+<label class="dial">Turn <input id="angle" type="range" min="0" max="360"><span id="deg"></span></label>
+<label class="dial">Gold spin <input id="spinG" type="range" min="-90" max="90"><output id="outG"></output></label>
+<label class="dial">Aqua spin <input id="spinA" type="range" min="-90" max="90"><output id="outA"></output></label>
 </div>
 <div id="sky" hidden>
-<footer><select id="group" aria-label="Star pattern"><option>Southern Cross</option><option>Orion</option></select><button id="earth">Earth</button><button id="side">Side</button></footer>
-<label>Viewpoint <input type="range" id="depth" min="0" max="100" value="0"></label>
-<footer><button id="lines">Lines</button><button id="names">Names</button><button id="trace">Draw my own</button><button id="undo" hidden>Undo</button></footer>
+<footer><select id="group" aria-label="Star pattern"><option>Southern Cross</option><option>Orion</option></select><button id="earth">From Earth</button><button id="side">From the side</button><button id="lines">Lines</button><button id="names">Names</button><button id="trace">Draw my own</button><button id="undo" hidden>Undo line</button></footer>
+<label class="dial">Viewpoint <input type="range" id="depth" min="0" max="100" value="0"><span>Side</span></label>
+<label class="dial">Spin <input id="spinS" type="range" min="-90" max="90"><output id="outS"></output></label>
 </div>
-<footer><button id="spin">Spin</button><button id="fly">Fly inside</button><button id="save">Save PNG</button><button id="reset">Reset</button></footer>
+<footer><button id="fly">Fly inside</button><button id="still">Stop spin</button><button id="save">Save picture</button><button id="reset">Reset</button><button id="mode">Constellations</button></footer>
 <details id="sources" hidden><summary>How the star map works</summary><p>Earth shows sky directions, north up. Side reveals depth using approximate distances in light-years. The slider blends the two views. Lines are imagined and background stars are decorative. Positions and distance estimates from the star lists for <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_stars_in_Crux">Crux</a> and <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/List_of_stars_in_Orion">Orion</a>.</p></details>
 </section>
+<nav aria-label="EVERY"><button type="button" data-tab="0"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><path d="M40 64v8M24 76h32" stroke="#a86b32" stroke-width="5" stroke-linecap="round"/><path d="M17 50A28 28 0 1 0 50 8" fill="none" stroke="#ffd889" stroke-width="3.5"/><circle cx="40" cy="36" r="23" fill="#4a8fd0"/><path d="M26 26c6-7 14-3 12 3s-9 3-10 9-7 1-7-4 2-6 5-8zM45 40c6-4 14-1 13 4s-7 10-12 9-6-10-1-13zM44 17c4 0 9 3 10 6s-8 3-10-1-2-5 0-5z" fill="#7fd6a0"/></svg>Discover</button><button type="button" data-tab="1"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><path d="M40 6l30 16v34L40 74 10 56V22z" fill="#d99a5b"/><path d="M40 6l30 16-30 17L10 22z" fill="#ffdfa0"/><path d="M40 39v35l30-18V22z" fill="#b9733f"/></svg>Make</button><button type="button" data-tab="2"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><rect x="14" y="44" width="52" height="28" rx="4" fill="#c65a7c"/><path d="M14 54h52" stroke="#ffd889" stroke-width="2.5"/><path d="M66 58h7v-8" stroke="#ffd889" stroke-width="3" fill="none"/><path d="M14 44l6-26h40l6 26" fill="#8a3557"/><path d="M34 40V23l14-4v17" stroke="#ffe9a8" stroke-width="3" fill="none"/><ellipse cx="31" cy="40" rx="5" ry="3.6" fill="#ffe9a8"/><ellipse cx="45" cy="36" rx="5" ry="3.6" fill="#ffe9a8"/><path d="M18 72v4M62 72v4" stroke="#8a3557" stroke-width="5"/></svg>Play</button><button type="button" data-tab="3"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><g transform="rotate(0 14.5 76)"><rect x="8" y="20" width="13" height="56" rx="2.5" fill="#c65a7c"/><path d="M10 29h9M10 33h9M10 68h9" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(0 27.5 76)"><rect x="22" y="28" width="11" height="48" rx="2.5" fill="#5b7fd6"/><path d="M24 37h7M24 41h7M24 68h7" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(0 41 76)"><rect x="34" y="14" width="14" height="62" rx="2.5" fill="#4f9a7a"/><path d="M36 23h10M36 27h10M36 68h10" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(0 54 76)"><rect x="49" y="24" width="10" height="52" rx="2.5" fill="#e0a040"/><path d="M51 33h6M51 37h6M51 68h6" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g><g transform="rotate(9 66.5 76)"><rect x="61" y="30" width="11" height="46" rx="2.5" fill="#8d5bd6"/><path d="M63 39h7M63 43h7M63 68h7" stroke="#ffdfa0" stroke-width="1.6" opacity=".85"/></g></svg>Library</button><button type="button" data-tab="4"><svg style="stroke:none;fill:#000" aria-hidden="true" viewBox="0 0 80 80"><path d="M40 76V18" stroke="#a86b32" stroke-width="6" stroke-linecap="round"/><path d="M18 14h38l10 9-10 9H18z" fill="#ffd889"/><path d="M62 38H26l-10 9 10 9h36z" fill="#7dffd0"/><path d="M28 23h20M34 47h20" stroke="#33192b" stroke-width="3.5" stroke-linecap="round"/><path d="M24 76h32" stroke="#5fc98a" stroke-width="6" stroke-linecap="round"/></svg>How to</button></nav>
 <script>// Shared 4D wireframes for the laboratories and museum. Build each graph once.
 const poly4=(()=>{
  const list=[],cache=new Map(),phi=(1+Math.sqrt(5))/2
@@ -149,11 +168,11 @@ const skies=[
 let seed=17
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
 const stars=Array.from({length:1150},()=>[rand(),rand(),rand()**5,rand()])
-let trails=false;let sky=location.hash==='#stars',views,sel,four,bridge,overlap,spin,fly,clock,drag,depth,yaw,pitch,names,lines,trace,path,hit=[],focus,raf
+let trails=false,spins=[0,0,0],zoom=1,panX=0,panY=0,lookX=0,lookY=0,push=0,paused=false,drive=0;let sky=location.hash==='#stars',views,sel,four,bridge,overlap,fly,clock,drag,depth,yaw,pitch,names,lines,trace,path,hit=[],hits=[],focus,raf
 const query=new URLSearchParams(location.search).get('shape')
 function reset(){
  views=[[.68,.15,-.26,.32],[.68,.15,1.24,-.42]]
- sel=0;four=false;bridge=location.hash==='#bridge';overlap=spin=fly=trace=trails=false
+ sel=0;four=false;bridge=location.hash==='#bridge';overlap=fly=trace=trails=false;spins=[0,0,0];zoom=1;panX=panY=0;lookX=lookY=0;push=0
  form.value=query!==null&&poly4.list[+query]?+query:5
  depth=yaw=pitch=clock=0;names=lines=true;path=[];focus=-1;drag=null
  update()
@@ -161,22 +180,22 @@ function reset(){
 function update(){
  cancelAnimationFrame(raf)
  document.body.classList.toggle('flight',fly)
- document.querySelector('header').hidden=document.querySelector('section').hidden=fly
- $('exit').hidden=!fly
+ document.body.dataset.room=sky?'stars':'shadows'
+ $('exit').hidden=document.querySelector('.air').hidden=!fly
  $('mode').textContent=sky?'4D shadows':'Constellations'
  $('brand').textContent=sky?'Constellations':'4D shadows'
  $('lab').hidden=sky;$('sky').hidden=$('sources').hidden=!sky;$('undo').hidden=!trace
  $('title').textContent=sky?$('group').value:'One shape, two shadows'
- for(const [id,on] of Object.entries({spin,bridge,overlap,trails,gold:sel===0,blue:sel===1,three:!four,four,names,lines,trace}))$(id).setAttribute('aria-pressed',on)
+ for(const [id,on] of Object.entries({bridge,overlap,trails,gold:sel===0,blue:sel===1,three:!four,four,names,lines,trace}))$(id).setAttribute('aria-pressed',on)
  const group=skies[$('group').selectedIndex],star=group.stars[focus]
- $('hint').textContent=sky?(trace?'Tap stars in order to draw a path. Turn the sky to see it in depth.':star?star[0]+' · about '+star[3]+' light-years from Earth.':depth?'Drag to look around. Tap Earth to bring the pattern back together.':'Tap a star for its distance. Slide towards Side to see how far apart they are.'):(bridge?poly4.get(+form.value).p.length+' threads join matching corners. ': 'Drag to turn '+(sel?'aqua':'gold')+'. ')+(four?'4D turns through the fourth axis.':'Cast shadow copies this view. Turn the other one next.')
- draw();if(spin||fly){last=performance.now();raf=requestAnimationFrame(tick)}
+ $('hint').textContent=sky?(trace?'Tap stars in order to draw a path. Turn the sky to see it in depth.':star?star[0]+' · about '+star[3]+' light-years from Earth.':depth?'Drag to look around. Tap Earth to bring the pattern back together.':'Tap a star for its distance. Pinch to zoom. Slide Viewpoint to see how far apart they really are.'):(bridge?poly4.get(+form.value).p.length+' threads join matching corners. ': 'Tap a shape to choose it, then drag to turn it. ')+(four?'4D turns through the fourth axis.':'Two fingers move and zoom.')
+ showSpins();draw();if(moving()){last=performance.now();raf=requestAnimationFrame(tick)}
 }
 let last=0
 function tick(t){
  const dt=Math.min(.06,(t-last)/1000);last=t
- clock+=dt
- if(spin){if(sky)yaw+=dt*.46;else views[sel][four?0:2]+=dt*.42}
+ clock+=dt*(1+drive*3);if(clock<0)clock=0
+ if(sky){if(!drag)yaw+=dt*spins[2]*rad}else views.forEach((v,k)=>{if(!(drag&&k===sel))v[four?0:2]+=dt*spins[k]*rad})
  draw();raf=requestAnimationFrame(tick)
 }
 const turn=([x,y,z],a,b)=>{let u=x*cos(a)+z*sin(a),v=z*cos(a)-x*sin(a);return [u,y*cos(b)-v*sin(b),v*cos(b)+y*sin(b)]}
@@ -202,7 +221,9 @@ function draw(){
  const V=views[sel],deg=Math.round((V[four?0:2]/rad%360+360)%360)
  $('angle').value=deg;$('deg').textContent=deg+'°';$('depth').value=depth*100
  const bg=ctx.createRadialGradient(w*.48,h*.46,0,w*.5,h*.5,m*.81)
- bg.addColorStop(0,'#271440');bg.addColorStop(.57,'#100c26');bg.addColorStop(1,'#060615');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
+ if(sky){bg.addColorStop(0,'#1a2a5c');bg.addColorStop(.5,'#0a1233');bg.addColorStop(1,'#02040d')}else{bg.addColorStop(0,'#2a0a3f');bg.addColorStop(.55,'#12061f');bg.addColorStop(1,'#050109')}ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
+ if(sky)for(const [x,y,q,c] of [[.2,.25,.5,'#7b3fbf'],[.82,.34,.42,'#1f7fa8'],[.55,.85,.55,'#a03a78']]){const n=ctx.createRadialGradient(w*x,h*y,0,w*x,h*y,m*q);n.addColorStop(0,c+'40');n.addColorStop(1,c+'00');ctx.fillStyle=n;ctx.fillRect(0,0,w,h)}
+ else{ctx.strokeStyle='#ff2fa8';ctx.lineWidth=D;const H=h*.8,v=fly||!moving()?0:(clock*.25)%1;ctx.globalAlpha=.34;ctx.beginPath();for(let k=-14;k<=14;k++){ctx.moveTo(w/2+k*w*.045,H);ctx.lineTo(w/2+k*w*.24,h)}ctx.stroke();for(let k=0;k<9;k++){const y=H+(h-H)*((k+v)/9)**2;ctx.globalAlpha=.1+.3*(k+v)/9;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.globalAlpha=1}
  ctx.globalCompositeOperation='lighter'
  for(const [x,y,r,c] of stars){
   const f=fly?1+((clock*.18+c)%1)**3*2:1,X=w*(.5+(x-.5)*f),Y=h*(.5+(y-.5)*f)
@@ -220,8 +241,8 @@ function draw(){
  const screen=([x,y,z])=>[w/2+x*m*.76/z,h/2+y*m*.76/z]
  const raw=sets.map(({points},j)=>points.map(p=>{
   const s=j?1:-1
-  if(!fly)return [w/2+(sky?p[0]*m*.53:s*dx+p[0]*scale),h/2+(sky?p[1]*m*.53:s*dy+p[1]*scale),1]
-  const [x,y,z]=turn([p[0]+(sky||overlap?0:s*.48),p[1],p[2]],clock*.21,.18*sin(clock*.62))
+  if(!fly)return [w/2+panX*w+zoom*(sky?p[0]*m*.53:s*dx+p[0]*scale),h/2+panY*h+zoom*(sky?p[1]*m*.53:s*dy+p[1]*scale),1]
+  const [x,y,z]=turn([p[0]+(sky||overlap?0:s*.48),p[1],p[2]],clock*.21+lookX,.18*sin(clock*.62)+lookY)
   return [x,y,cam-z]
  }))
  const projected=raw.map(a=>a.map(p=>fly?screen(p):p))
@@ -232,7 +253,7 @@ function draw(){
   const count=Math.min(240,Math.max(30,Math.floor(7600/n)))
   for(let u=1;u<=count;u++){
    const f=u/count,q=poly4.project(+form.value,a-f*2.8,0,t).points
-   const next=q.map(p=>{let [x,y]=turn(p,r,b);return [w/2+s*dx+x*scale,h/2+s*dy+y*scale]})
+   const next=q.map(p=>{let [x,y]=turn(p,r,b);return [w/2+panX*w+zoom*(s*dx+x*scale),h/2+panY*h+zoom*(s*dy+y*scale)]})
    ctx.beginPath()
    next.forEach(([x,y],i)=>{ctx.moveTo(...prev[i].slice(0,2));ctx.lineTo(x,y)})
    ctx.lineWidth=D*1.9;ctx.strokeStyle='hsl('+(j?175+f*125:45-f*118)+' 96% 63%)'
@@ -250,17 +271,17 @@ function draw(){
   ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1])
  }
  if(!sky&&bridge){
-  ctx.strokeStyle='#c285ff';ctx.globalAlpha=Math.min(.55,5.6/Math.sqrt(raw[0].length));ctx.lineWidth=1.4*D
+  ctx.strokeStyle='#ff4fc0';ctx.globalAlpha=Math.min(.55,5.6/Math.sqrt(raw[0].length));ctx.lineWidth=1.4*D
   ctx.beginPath();raw[0].forEach((_,i)=>link(0,i,1,i));ctx.stroke()
  }
  sets.forEach(({edges},j)=>{
-  const color=sky?'#80d6ff':j?'#32dfeb':'#ff9546',dense=edges.length>500
+  const color=sky?'#80d6ff':j?'#00f0ff':'#ffae42',dense=edges.length>500
   ctx.strokeStyle=color
   ctx.beginPath();for(const [i,k] of edges)link(j,i,j,k)
   for(const [size,alpha] of [[7,.067],[1.55,.83]]){
    ctx.lineWidth=size*D;ctx.globalAlpha=alpha*(dense?.73:1);ctx.stroke()
   }
-  hit=projected[j]
+  hit=hits[j]=projected[j]
   hit.forEach(([x,y],i)=>{
    if(fly&&raw[j][i][2]<.045)return
    const tint=sky&&(!i||!$('group').selectedIndex&&i===4)?'#ff995e':color
@@ -278,7 +299,7 @@ function draw(){
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1
  if(sky&&names&&!fly){
   const font=Math.max(21*D,canvas.width/canvas.clientWidth*12)
-  ctx.font='500 '+font+'px system-ui';ctx.fillStyle='#fff3dc';ctx.textAlign='center'
+  ctx.font='600 '+font+'px Orbitron, system-ui';ctx.fillStyle='#fff3dc';ctx.textAlign='center'
   const used=[]
   hit.forEach(([x,y],i)=>{
    let name=skies[$('group').selectedIndex].stars[i][0],half=ctx.measureText(name).width/2+5
@@ -291,57 +312,101 @@ function draw(){
   })
  }
 }
-function action(id,fn){$(id).onclick=()=>{spin=false;fn();update()}}
+const moving=()=>!paused&&(fly||(sky?spins[2]:spins[0]||spins[1]))
+// Undo and redo keep whole views, so nothing is ever lost.
+const snap=()=>JSON.stringify({sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus,form:form.value,group:$('group').selectedIndex})
+let past=[],future=[]
+function keep(){const now=snap();if(past.at(-1)!==now)past.push(now);if(past.length>60)past.shift();future=[]}
+function restore(t){const a=JSON.parse(t);({sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus}=a);form.value=a.form;$('group').selectedIndex=a.group;fly=false;update()}
+const same=(a,b)=>{const f=t=>{const o=JSON.parse(t);if(o.spins.some(Boolean)){delete o.views;delete o.yaw}return JSON.stringify(o)};return f(a)===f(b)}
+function step(from,to){const now=snap();let t=from.pop();while(t&&same(t,now))t=from.pop();if(t){to.push(now);restore(t)}buttons()}
+function buttons(){$('back').disabled=!past.length;$('redo').disabled=!future.length;$('pause').setAttribute('aria-label',paused?'Play':'Pause');$('pause').firstElementChild.firstElementChild.setAttribute('d',paused?'M7 4l13 8-13 8z':'M8 4v16M16 4v16')}
+$('back').onclick=()=>step(past,future);$('redo').onclick=()=>step(future,past)
+$('pause').onclick=()=>{paused=!paused;update();buttons()}
+function showSpins(){for(const [id,out,k] of [['spinG','outG',0],['spinA','outA',1],['spinS','outS',2]]){const v=spins[k];$(id).value=v;$(out).textContent=v?Math.abs(v)+'° '+(v>0?'›':'‹'):'Still';$(id).setAttribute('aria-valuetext',v?Math.abs(v)+' degrees a second':'Still')}$('still').disabled=!spins.some(Boolean)
+ $('read').textContent=sky?'ZOOM '+zoom.toFixed(1)+'×'+(depth?'  ·  VIEW '+Math.round(depth*100)+'% SIDE':'  ·  VIEW FROM EARTH'):(sel?'AQUA':'GOLD')+' SELECTED  ·  ZOOM '+zoom.toFixed(1)+'×';buttons()}
+function action(id,fn){$(id).onclick=()=>{keep();fn();update()}}
 action('gold',()=>sel=0);action('blue',()=>sel=1)
 action('three',()=>four=false);action('four',()=>four=true)
 action('cast',()=>{views[1-sel]=views[sel].slice();sel=1-sel;overlap=false})
 action('trails',()=>trails=!trails);action('bridge',()=>bridge=!bridge);action('overlap',()=>overlap=!overlap)
-action('fly',()=>{fly=true;clock=0});action('exit',()=>fly=false)
+action('fly',()=>{fly=true;paused=false;clock=lookX=lookY=0});$('exit').onclick=()=>{fly=false;drive=0;update()}
 action('lines',()=>{trace=false;lines=!lines})
 action('names',()=>names=!names)
 action('trace',()=>{trace=!trace;focus=-1})
 action('undo',()=>path.pop())
-action('earth',()=>depth=yaw=pitch=0)
+action('earth',()=>{depth=yaw=pitch=panX=panY=0;zoom=1;spins[2]=0})
 action('side',()=>{depth=1;yaw=pitch=0})
-$('spin').onclick=()=>{spin=!spin;update()}
-$('reset').onclick=reset
-$('mode').onclick=()=>{sky=!sky;history.replaceState(null,'',sky?'#stars':'#shadows');reset()}
-$('group').onchange=reset
-form.onchange=()=>{spin=false;update()}
-$('angle').oninput=e=>{spin=false;views[sel][four?0:2]=e.target.value*rad;update()}
-$('depth').oninput=e=>{spin=false;depth=e.target.value/100;yaw=pitch=0;focus=-1;update()}
-$('save').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='EVERY-'+(sky?$('group').value:'shadows')+'.png';a.click()}
-if(parent!==window)$('home').onclick=e=>{e.preventDefault();parent.postMessage('closeNight','*')}
+action('still',()=>spins=[0,0,0]);action('reset',()=>{const s=sky;reset();sky=s})
+action('mode',()=>{sky=!sky;history.replaceState(null,'',sky?'#stars':'#shadows');reset()})
+$('group').onchange=()=>{const g=$('group').selectedIndex;reset();$('group').selectedIndex=g;update()}
+form.onchange=()=>update()
+const held=new WeakSet(),grab=e=>{if(!held.has(e.target)){held.add(e.target);keep()}}
+for(const id of ['angle','depth','spinG','spinA','spinS'])$(id).addEventListener('change',e=>held.delete(e.target))
+for(const el of [form,$('group')])el.addEventListener('pointerdown',()=>keep())
+$('angle').oninput=e=>{const v=+e.target.value;grab(e);spins[sel]=0;views[sel][four?0:2]=v*rad;update()}
+$('depth').oninput=e=>{const v=e.target.value/100;grab(e);depth=v;yaw=pitch=0;focus=-1;update()}
+for(const [id,k] of [['spinG',0],['spinA',1],['spinS',2]])$(id).oninput=e=>{let v=+e.target.value;grab(e);if(Math.abs(v)<5)v=0;spins[k]=v;if(v)paused=false;update()}
+for(const [id,v] of [['faster',1],['slower',-1]]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);drive=v};b.onlostpointercapture=()=>drive=0;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter')drive=v};b.onkeyup=()=>drive=0}
+$('save').onclick=()=>{draw();const a=document.createElement('a');a.href=canvas.toDataURL();a.download='EVERY-'+(sky?$('group').value.replace(' ','-'):'shadows')+'.png';a.click()}
+const leave=t=>parent!==window?parent.postMessage('closeNight'+t,'*'):location.href='./'
+if(parent!==window)$('home').onclick=e=>{e.preventDefault();leave('')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>leave(b.dataset.tab))
 document.onkeydown=e=>{if(e.key==='Escape'&&fly)$('exit').click()}
+// The handle: drag for more creation or more controls.
+{const g=$('grip'),sec=document.querySelector('section');let y0,h0,moved;const set=px=>{document.body.classList.toggle('tucked',px<46);sec.style.maxHeight=px<46?'':Math.min(px,innerHeight*.72)+'px'},open=()=>{document.body.classList.remove('tucked');sec.style.maxHeight=''}
+ g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);y0=e.clientY;h0=sec.offsetHeight;moved=false};g.onpointermove=e=>{if(y0===undefined)return;if(Math.abs(e.clientY-y0)>5)moved=true;if(moved)set(h0+y0-e.clientY)};g.onpointerup=()=>{if(y0===undefined)return;y0=undefined;if(!moved)document.body.classList.contains('tucked')?open():set(0)};g.onpointercancel=()=>y0=undefined
+ g.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();set(sec.offsetHeight+(e.key==='ArrowUp'?40:-40))}else if(e.key==='Enter'||e.key===' '){e.preventDefault();document.body.classList.contains('tucked')?open():set(0)}}}
+// One finger turns. Two fingers move and zoom. A mouse wheel zooms too.
+const touches=new Map();let pinch=null
+const spread=()=>{const [a,b]=[...touches.values()];return {d:Math.hypot(a[0]-b[0],a[1]-b[1]),x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}}
+const limit=()=>{zoom=Math.max(.4,Math.min(8,zoom));panX=Math.max(-zoom,Math.min(zoom,panX));panY=Math.max(-zoom,Math.min(zoom,panY))}
+function zoomAt(f,cx,cy){const b=canvas.getBoundingClientRect(),u=(cx-b.left)/b.width-.5,v=(cy-b.top)/b.height-.5,z=zoom;zoom=Math.max(.4,Math.min(8,zoom*f));const q=zoom/z;panX=u-(u-panX)*q;panY=v-(v-panY)*q;limit()}
+let wheelAt=0;canvas.addEventListener('wheel',e=>{e.preventDefault();if(fly)return;const now=performance.now();if(now-wheelAt>600){keep();buttons()}wheelAt=now;zoomAt(Math.exp(-e.deltaY*.0016),e.clientX,e.clientY);showSpins();draw()},{passive:false})
 canvas.onpointerdown=e=>{
- if(fly)return
- canvas.setPointerCapture(e.pointerId);spin=false
- drag=[e.clientX,e.clientY,...(sky?[yaw,pitch]:views[sel].slice(four?0:2))]
- update()
+ canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY])
+ if(touches.size===2){drag=null;pinch={...spread(),z:zoom};return}
+ if(touches.size>2)return
+ if(!fly)keep()
+ drag=[e.clientX,e.clientY,...(fly?[lookX,lookY]:sky?[yaw,pitch]:views[sel].slice(four?0:2)),0]
 }
 canvas.onpointermove=e=>{
+ if(!touches.has(e.pointerId))return
+ touches.set(e.pointerId,[e.clientX,e.clientY])
+ if(pinch&&touches.size===2){
+  const n=spread(),b=canvas.getBoundingClientRect();if(!fly){zoomAt(n.d/pinch.d,n.x,n.y);panX+=(n.x-pinch.x)/b.width;panY+=(n.y-pinch.y)/b.height;limit();showSpins()}
+  pinch=n;draw();return
+ }
  if(!drag)return
  const x=e.clientX-drag[0],y=e.clientY-drag[1]
- if(Math.hypot(x,y)<4)return
+ if(!drag[4]&&Math.hypot(x,y)<4)return
+ drag[4]=1
  const a=drag[2]+x*.011,b=drag[3]+y*.011
- if(sky){yaw=a;pitch=b}else views[sel].splice(four?0:2,2,a,b)
+ if(fly){lookX=drag[2]-x*.006;lookY=drag[3]-y*.006}else if(sky){yaw=a;pitch=b}else views[sel].splice(four?0:2,2,a,b)
  draw()
 }
-canvas.onpointerup=e=>{
- if(sky&&drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<6){
-  const rect=canvas.getBoundingClientRect(),d=canvas.width/rect.width
-  let best=28
-  hit.forEach(([x,y],i)=>{let r=Math.hypot(x/d-e.clientX+rect.left,y/d-e.clientY+rect.top);if(r<best){focus=i;best=r}})
-  if(best<28&&trace&&path.at(-1)!==focus)path.push(focus)
-  update()
- }
+canvas.onpointerup=canvas.onpointercancel=e=>{
+ const d0=drag;touches.delete(e.pointerId);if(touches.size<2)pinch=null
  drag=null
+ if(!fly&&!touches.size)update()
+ if(!d0||d0[4]||e.type==='pointercancel'||fly)return
+ const rect=canvas.getBoundingClientRect(),d=canvas.width/rect.width
+ if(sky){
+  let best=32;focus=-1
+  hit.forEach(([x,y],i)=>{let r=Math.hypot(x/d-e.clientX+rect.left,y/d-e.clientY+rect.top);if(r<best){focus=i;best=r}})
+  if(focus>=0&&trace&&path.at(-1)!==focus)path.push(focus)
+ }else{
+  // Tap a shadow to choose it.
+  let best=40,who=sel;hits.forEach((h,j)=>h.forEach(([x,y])=>{const r=Math.hypot(x/d-e.clientX+rect.left,y/d-e.clientY+rect.top);if(r<best){best=r;who=j}}));sel=who
+ }
+ update()
 }
-canvas.onlostpointercapture=()=>drag=null
+canvas.onlostpointercapture=e=>{touches.delete(e.pointerId);if(!touches.size){drag=null;pinch=null}}
 function size(){const d=Math.min(2,devicePixelRatio);canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);draw()}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)paused=true
 reset();new ResizeObserver(size).observe(canvas)
 window.onhashchange=()=>{sky=location.hash==='#stars';reset()}
-$('cast').addEventListener('click',()=>{$('hint').textContent='Shadow captured. Drag '+(sel?'aqua':'gold')+' to turn it while the original stays still.'})
+$('cast').addEventListener('click',()=>{$('hint').textContent='Shadow captured. Drag to turn '+(sel?'aqua':'gold')+' while the original stays still.'})
 </script></html>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88544f0dd7dc4b85b5fa8f64f95b5927"}'></script><!-- End Cloudflare Web Analytics -->
