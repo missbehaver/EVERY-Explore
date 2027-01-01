@@ -1,5 +1,10 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Story time
+
+- **Story time** in the night sky: full screen, and nothing but the story. It is read aloud with the words on screen and the constellations’ own melodies underneath. The sky moves to whoever is being talked about, and they act it out. One story leads to the next. Touch the sky to pause.
+- The people in the drawings are redrawn, and every figure has its **name** underneath.
+
 ## 2 January 2027 · Read me the sky
 
 - **Read to me**: the star stories, out loud, in your device’s own voice. Turn on **Voice** and go for a ride, and after a little ding it reads a story from each place you reach.
