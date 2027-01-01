@@ -1,5 +1,12 @@
 # What’s new in EVERY
 
+## 2 January 2027 · The sky comes alive
+
+- Night sky has a **Play** button: the sky drifts, stars twinkle, shooting stars pass, and a spark draws the constellations. Touch the sky to pause.
+- **Ride** follows the spark up close, from star to star.
+- **‹** and **›** step through the stories, or through the constellations.
+- Choose a story by place, each with its flag. First Nations Australian stories carry the Aboriginal flag.
+
 ## 2 January 2027 · Books that explain
 
 - Every book opens with what it is about, in plain words.
