@@ -11,7 +11,7 @@ button[aria-pressed=true]{background:var(--glow);color:#03101c;border-color:var(
 header{flex:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;padding:max(7px,env(safe-area-inset-top)) 9px 7px}header button,#home{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center}#home{color:var(--hot);text-decoration:none;font-size:24px}header div{display:flex;gap:5px}header svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}body[data-room=stars] header button{border-radius:50%}
 #brand{justify-self:center;font:600 clamp(13px,4.3vw,20px)/1.1 Orbitron,system-ui;letter-spacing:.06em;text-align:center;color:var(--ink);text-shadow:0 0 12px var(--glow)}
 body[data-room=shadows] #brand{text-transform:uppercase;text-shadow:1.5px 0 #ff2fa8,-1.5px 0 #00f0ff;animation:glitch 7s steps(1) infinite}@keyframes glitch{0%,92%,100%{transform:none;text-shadow:1.5px 0 #ff2fa8,-1.5px 0 #00f0ff}93%{transform:translateX(-2px);text-shadow:4px 0 #ff2fa8,-4px 0 #00f0ff}95%{transform:translateX(2px) skewX(-6deg);text-shadow:-3px 0 #ff2fa8,3px 0 #f9f002}97%{transform:translateX(-1px);text-shadow:2px 1px #ff2fa8,-2px -1px #00f0ff}}
-main{flex:1;min-height:90px;position:relative;margin:0 7px;overflow:hidden;background:#02040b}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+main{flex:1;min-height:90px;position:relative;margin:0 7px;overflow:hidden;background:#02040b}main>#map{inset:auto;left:16px;top:14px;z-index:4;width:138px;height:138px;cursor:pointer;touch-action:manipulation;background:#050a1cdd;border:1.5px solid var(--line)}body[data-room=stars] #map{border-radius:50%}#map:focus-visible{outline:3px solid var(--hot)}.air.left{right:auto!important;left:16px}.air button{min-height:42px;min-width:92px}.air svg{width:15px;height:15px;fill:currentColor;vertical-align:-2px;margin-right:7px}body.flight #read{bottom:114px;right:16px}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 /* the ship's window */
 body[data-room=stars] main{border:5px solid #31485f;border-radius:30px;box-shadow:0 0 0 1px #7fa6c4,inset 0 0 0 2px #0a1624,0 0 24px #2b8fd055}body[data-room=stars] main::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:24px;background:linear-gradient(118deg,#ffffff14 0 11%,#0000 11.5% 15%,#ffffff0b 15.5% 19%,#0000 19.5%);box-shadow:inset 0 0 46px #000c}
 body[data-room=stars] main::after{content:"";position:absolute;inset:11px;z-index:2;pointer-events:none;--c:#63d8ffaa;background:linear-gradient(var(--c),var(--c)) 0 0/22px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 22px,linear-gradient(var(--c),var(--c)) 100% 0/22px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 22px,linear-gradient(var(--c),var(--c)) 0 100%/22px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 22px,linear-gradient(var(--c),var(--c)) 100% 100%/22px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 22px;background-repeat:no-repeat}
@@ -33,7 +33,7 @@ body.flight :is(header,section,#grip,nav){display:none}
 @media(prefers-reduced-motion:reduce){body[data-room=shadows] #brand{animation:none}}
 </style>
 <header><a href="./" id="home" aria-label="Back to EVERY">‹</a><strong id="brand">4D shadows</strong><div><button id="back" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16"/></svg></button></div></header>
-<main><canvas aria-label="Drag with one finger to turn. Use two fingers to move and zoom."></canvas><div id="read" aria-hidden="true"></div><button id="exit" hidden>Exit flight</button><div class="air" hidden><button id="faster">Forward</button><button id="slower">Back</button></div></main>
+<main><canvas aria-label="Drag with one finger to turn. Use two fingers to move and zoom."></canvas><div id="read" aria-hidden="true"></div><button id="exit" hidden>Exit flight</button><canvas id="map" hidden tabindex="0" role="button" aria-label="Flight map. Tap a place to fly there. Press Enter to face the shapes."></canvas><div class="air" hidden><button id="faster">Forward</button><button id="slower">Back</button></div><div class="air left" hidden><button id="tour">Tour</button><button id="find">Find it</button></div></main>
 <div id="grip" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize the controls"><i></i></div>
 <section><h1 id="title">One shape, two shadows</h1><p id="hint" aria-live="polite"></p>
 <div id="lab">
@@ -171,7 +171,7 @@ const skies=[
 let seed=17
 const rand=()=>((seed=seed*16807%2147483647)/2147483647)
 const stars=Array.from({length:1150},()=>[rand(),rand(),rand()**5,rand()])
-let trails=false,spins=[0,0,0],zoom=1,panX=0,panY=0,lookX=0,lookY=0,push=0,paused=false,drive=0;let sky=location.hash==='#stars',views,sel,four,bridge,overlap,fly,clock,drag,depth,yaw,pitch,names,lines,trace,path,hit=[],hits=[],focus,raf
+let trails=false,spins=[0,0,0],zoom=1,panX=0,panY=0,lookX=0,lookY=0,push=0,paused=false,drive=0,C=[0,0,2.2],ride=true,trip=0,glide=null,mapSig='';let sky=location.hash==='#stars',views,sel,four,bridge,overlap,fly,clock,drag,depth,yaw,pitch,names,lines,trace,path,hit=[],hits=[],focus,raf
 const query=new URLSearchParams(location.search).get('shape')
 function reset(){
  views=[[.68,.15,-.26,.32],[.68,.15,1.24,-.42]]
@@ -184,7 +184,7 @@ function update(){
  cancelAnimationFrame(raf)
  document.body.classList.toggle('flight',fly)
  document.body.dataset.room=sky?'stars':'shadows'
- $('exit').hidden=document.querySelector('.air').hidden=!fly
+ $('exit').hidden=$('map').hidden=!fly;document.querySelectorAll('.air').forEach(x=>x.hidden=!fly)
  $('mode').textContent=sky?'4D shadows':'Constellations'
  $('brand').textContent=sky?'Constellations':'4D shadows'
  $('lab').hidden=sky;$('sky').hidden=$('sources').hidden=!sky;$('undo').hidden=!trace
@@ -197,9 +197,31 @@ function update(){
 let last=0
 function tick(t){
  const dt=Math.min(.06,(t-last)/1000);last=t
- clock+=dt*(1+drive*3);if(clock<0)clock=0
+ clock+=dt
+ if(fly)pilot(dt)
  if(sky){if(!drag)yaw+=dt*spins[2]*rad}else views.forEach((v,k)=>{if(!(drag&&k===sel))v[four?0:2]+=dt*spins[k]*rad})
- draw();raf=requestAnimationFrame(tick)
+ draw();if(fly)drawMap();raf=requestAnimationFrame(tick)
+}
+// Flying. C is where you are; lookX and lookY are where you look.
+const gapF=.55,pathAt=t=>sky?[1.35*sin(t),.3*sin(2*t),1.35*cos(t)]:[1.25*sin(t),.16*sin(3*t),.95*sin(2*t)],ahead=()=>[sin(lookX)*cos(lookY),-sin(lookY),-cos(lookX)*cos(lookY)]
+const near=(a,b)=>b+Math.atan2(sin(a-b),cos(a-b)),facing=(from,to)=>{const d=to.map((x,k)=>x-from[k]),f=Math.hypot(d[0],d[2]);return f<.02?[lookX,lookY]:[Math.atan2(d[0],-d[2]),Math.atan2(-d[1],f)]}
+function pilot(dt){
+ if(glide){glide.u=Math.min(1,glide.u+dt/(glide.fast?.01:1.5));const e=glide.u*glide.u*(3-2*glide.u);C=glide.from.map((x,k)=>x+(glide.to[k]-x)*e);lookX=glide.a[0]+(glide.b[0]-glide.a[0])*e;lookY=glide.a[1]+(glide.b[1]-glide.a[1])*e;if(glide.u>=1)glide=null;return}
+ if(ride){trip+=dt*.2;const p=pathAt(trip),[a,b]=facing(p,sky?[0,0,0]:pathAt(trip+.34)),k=Math.min(1,dt*3);C=C.map((x,i)=>x+(p[i]-x)*Math.min(1,dt*5));lookX+=(near(a,lookX)-lookX)*k;lookY+=(b-lookY)*k}
+ if(drive){const d=ahead();C=C.map((x,k)=>Math.max(-4,Math.min(4,x+d[k]*drive*dt*.85)))}
+}
+function flyTo(to,look){ride=false;const a=[lookX,lookY];glide={u:0,from:C.slice(),to,a,b:[near(look[0],a[0]),look[1]],fast:matchMedia('(prefers-reduced-motion: reduce)').matches};flightText()}
+function flightText(){$('tour').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ride?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')+'"/></svg>Tour';$('tour').setAttribute('aria-label',ride?'Pause the tour':'Follow the tour path');$('tour').setAttribute('aria-pressed',ride);$('read').textContent=ride?'TOUR · FOLLOWING THE DOTTED PATH':'FREE FLIGHT · DRAG TO LOOK, HOLD FORWARD, OR TAP THE MAP'}
+function mapPoints(){const out=[];(sky?[stellar()]:views.map(([a,t,r,b])=>({points:poly4.project(+form.value,a,0,t).points.map(p=>turn(p,r,b))}))).forEach(({points},j)=>points.forEach(p=>out.push([p[0]+(sky||overlap?0:(j?1:-1)*gapF),p[1],p[2],j])));return out}
+const mapR=1.75
+function drawMap(){
+ const c=$('map'),S=c.clientWidth;if(!S)return;const k=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(S*k)){c.width=c.height=Math.round(S*k)}
+ const g=c.getContext('2d'),o=S/2,z=(o-12)/mapR,X=x=>o+x*z,Y=v=>o+v*z;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,S,S)
+ g.strokeStyle='#ffffff22';for(const q of [.5,1]){g.beginPath();g.arc(o,o,(o-12)*q,0,7);g.stroke()}
+ g.fillStyle=ride?'#f9f002':'#f9f00288';for(let i=0;i<64;i++){const p=pathAt(i*tau/64);g.beginPath();g.arc(X(p[0]),Y(p[2]),1.1,0,7);g.fill()}
+ g.globalAlpha=.75;const P=mapPoints(),st=Math.ceil(P.length/220);P.forEach((p,i)=>{if(i%st)return;g.fillStyle=sky?'#9fe4ff':p[3]?'#00f0ff':'#ffae42';g.fillRect(X(p[0])-1,Y(p[2])-1,sky?4:2,sky?4:2)});g.globalAlpha=1
+ let x=X(C[0])-o,y=Y(C[2])-o;const d=Math.hypot(x,y),m=o-11;if(d>m){x*=m/d;y*=m/d}
+ g.save();g.translate(o+x,o+y);g.rotate(lookX);g.fillStyle='#ffffff2c';g.beginPath();g.moveTo(0,0);g.arc(0,0,28,-Math.PI/2-.5,-Math.PI/2+.5);g.fill();g.beginPath();g.moveTo(0,-9);g.lineTo(6.5,7);g.lineTo(0,3.5);g.lineTo(-6.5,7);g.closePath();g.strokeStyle='#14061f';g.lineWidth=2.5;g.stroke();g.fillStyle='#fff';g.fill();g.restore()
 }
 const turn=([x,y,z],a,b)=>{let u=x*cos(a)+z*sin(a),v=z*cos(a)-x*sin(a);return [u,y*cos(b)-v*sin(b),v*cos(b)+y*sin(b)]}
 function fit(arr){
@@ -226,10 +248,10 @@ function draw(){
  const bg=ctx.createRadialGradient(w*.48,h*.46,0,w*.5,h*.5,m*.81)
  if(sky){bg.addColorStop(0,'#1a2a5c');bg.addColorStop(.5,'#0a1233');bg.addColorStop(1,'#02040d')}else{bg.addColorStop(0,'#2a0a3f');bg.addColorStop(.55,'#12061f');bg.addColorStop(1,'#050109')}ctx.fillStyle=bg;ctx.fillRect(0,0,w,h)
  if(sky)for(const [x,y,q,c] of [[.2,.25,.5,'#7b3fbf'],[.82,.34,.42,'#1f7fa8'],[.55,.85,.55,'#a03a78']]){const n=ctx.createRadialGradient(w*x,h*y,0,w*x,h*y,m*q);n.addColorStop(0,c+'40');n.addColorStop(1,c+'00');ctx.fillStyle=n;ctx.fillRect(0,0,w,h)}
- else{ctx.strokeStyle='#ff2fa8';ctx.lineWidth=D;const H=h*.8,v=fly||!moving()?0:(clock*.25)%1;ctx.globalAlpha=.34;ctx.beginPath();for(let k=-14;k<=14;k++){ctx.moveTo(w/2+k*w*.045,H);ctx.lineTo(w/2+k*w*.24,h)}ctx.stroke();for(let k=0;k<9;k++){const y=H+(h-H)*((k+v)/9)**2;ctx.globalAlpha=.1+.3*(k+v)/9;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.globalAlpha=1}
+ else{ctx.strokeStyle='#ff2fa8';ctx.lineWidth=D;const H=h*.8,v=fly||!moving()?0:(clock*.25)%1;if(fly)ctx.globalAlpha=0;else ctx.globalAlpha=.34;ctx.beginPath();if(!fly)for(let k=-14;k<=14;k++){ctx.moveTo(w/2+k*w*.045,H);ctx.lineTo(w/2+k*w*.24,h)}ctx.stroke();if(!fly)for(let k=0;k<9;k++){const y=H+(h-H)*((k+v)/9)**2;ctx.globalAlpha=.1+.3*(k+v)/9;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.globalAlpha=1}
  ctx.globalCompositeOperation='lighter'
  for(const [x,y,r,c] of stars){
-  const f=fly?1+((clock*.18+c)%1)**3*2:1,X=w*(.5+(x-.5)*f),Y=h*(.5+(y-.5)*f)
+  const X=fly?w*(((x-lookX*.42)%1+1)%1):w*x,Y=fly?h*(((y-lookY*.42)%1+1)%1):h*y
   ctx.fillStyle=c>.7?'#ffcf92':'#b5cdff';ctx.globalAlpha=.23+r*.67;ctx.fillRect(X,Y,(.8+r*2)*D,(.8+r*2)*D)
   if(r>.87){ctx.globalAlpha=.09;ctx.fillRect(X-3*D,Y-3*D,8*D,8*D)}
  }
@@ -237,16 +259,15 @@ function draw(){
  const scale=(overlap?.57:wide?Math.min(.58,w/h*.302):.369)*m
  let edges
  const sets=sky?[stellar()]:views.map(([a,t,r,b],j)=>{
-  let obj=poly4.project(+form.value,a+(fly?clock*.26:0),0,t)
+  let obj=poly4.project(+form.value,a,0,t)
   return {points:obj.points.map(p=>turn(p,r,b)),edges:obj.edges}
  })
- const cam=2.15-1.94*(.5-.5*cos(clock*.67))
  const screen=([x,y,z])=>[w/2+x*m*.76/z,h/2+y*m*.76/z]
  const raw=sets.map(({points},j)=>points.map(p=>{
   const s=j?1:-1
   if(!fly)return [w/2+panX*w+zoom*(sky?p[0]*m*.53:s*dx+p[0]*scale),h/2+panY*h+zoom*(sky?p[1]*m*.53:s*dy+p[1]*scale),1]
-  const [x,y,z]=turn([p[0]+(sky||overlap?0:s*.48),p[1],p[2]],clock*.21+lookX,.18*sin(clock*.62)+lookY)
-  return [x,y,cam-z]
+  const [x,y,z]=turn([p[0]+(sky||overlap?0:s*gapF)-C[0],p[1]-C[1],p[2]-C[2]],lookX,lookY)
+  return [x,y,-z]
  }))
  const projected=raw.map(a=>a.map(p=>fly?screen(p):p))
  // Each ribbon follows the same vertex through a sweep of 4D rotations.
@@ -315,7 +336,7 @@ function draw(){
   })
  }
 }
-const moving=()=>!paused&&(fly||(sky?spins[2]:spins[0]||spins[1]))
+const moving=()=>fly||!paused&&((sky?spins[2]:spins[0]||spins[1]))
 // Undo and redo keep whole views, so nothing is ever lost.
 const snap=()=>JSON.stringify({sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus,form:form.value,group:$('group').selectedIndex})
 let past=[],future=[]
@@ -329,13 +350,17 @@ $('pause').onclick=()=>{if(moving())paused=true;else{paused=false;if(!fly&&!(sky
 function showSpins(){for(const [id,out,k] of [['spinG','outG',0],['spinA','outA',1],['spinS','outS',2]]){const v=spins[k];$(id).value=v;$(out).textContent=v?Math.abs(v)+'° '+(v>0?'›':'‹'):'Still';$(id).setAttribute('aria-valuetext',v?Math.abs(v)+' degrees a second':'Still')}
  const on=k=>!!spins[k]&&!paused,face=(id,name,go)=>{const b=$(id);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(go?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')+'"/></svg>'+name;b.setAttribute('aria-label',(go?'Stop ':'Spin ')+name.toLowerCase());b.classList.toggle('on',go)}
  face('goGold','Gold',on(0));face('goAqua','Aqua',on(1));face('goBoth','Both',on(0)&&on(1));face('goSky','Spin the stars',on(2))
- $('read').textContent=sky?'ZOOM '+zoom.toFixed(1)+'×'+(depth?'  ·  VIEW '+Math.round(depth*100)+'% SIDE':'  ·  VIEW FROM EARTH'):(sel?'AQUA':'GOLD')+' SELECTED  ·  ZOOM '+zoom.toFixed(1)+'×';buttons()}
+ if(!fly)$('read').textContent=sky?'ZOOM '+zoom.toFixed(1)+'×'+(depth?'  ·  VIEW '+Math.round(depth*100)+'% SIDE':'  ·  VIEW FROM EARTH'):(sel?'AQUA':'GOLD')+' SELECTED  ·  ZOOM '+zoom.toFixed(1)+'×';buttons()}
 function action(id,fn){$(id).onclick=()=>{keep();fn();update()}}
 action('gold',()=>sel=0);action('blue',()=>sel=1)
 action('three',()=>four=false);action('four',()=>four=true)
 action('cast',()=>{views[1-sel]=views[sel].slice();sel=1-sel;overlap=false})
 action('trails',()=>trails=!trails);action('bridge',()=>bridge=!bridge);action('overlap',()=>overlap=!overlap)
-action('fly',()=>{fly=true;paused=false;clock=lookX=lookY=0});$('exit').onclick=()=>{fly=false;drive=0;update()}
+action('fly',()=>{fly=true;paused=false;ride=true;trip=0;glide=null;drive=0;C=[0,0,2.3];lookX=lookY=0;flightText()});$('exit').onclick=()=>{fly=false;drive=0;glide=null;update()}
+$('tour').onclick=()=>{ride=!ride;glide=null;if(ride){let best=9;for(let i=0;i<64;i++){const t=i*tau/64,p=pathAt(t),d=Math.hypot(...p.map((x,k)=>x-C[k]));if(d<best){best=d;trip=t}}}flightText()}
+$('find').onclick=()=>flyTo([0,0,2.3],[0,0])
+$('map').onclick=e=>{const b=$('map').getBoundingClientRect(),o=b.width/2,z=(o-12)/mapR,to=[(e.clientX-b.left-o)/z,C[1]*.5,(e.clientY-b.top-o)/z];flyTo(to,facing(to,[0,0,0]))}
+$('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flyTo(C.slice(),facing(C,[0,0,0]))}}
 action('lines',()=>{trace=false;lines=!lines})
 action('names',()=>names=!names)
 action('trace',()=>{trace=!trace;focus=-1})
@@ -356,7 +381,9 @@ for(const el of [form,$('group')])el.addEventListener('pointerdown',()=>keep())
 $('angle').oninput=e=>{const v=+e.target.value;grab(e);spins[sel]=0;views[sel][four?0:2]=v*rad;update()}
 $('depth').oninput=e=>{const v=e.target.value/100;grab(e);depth=v;yaw=pitch=0;focus=-1;update()}
 for(const [id,k] of [['spinG',0],['spinA',1],['spinS',2]])$(id).oninput=e=>{let v=+e.target.value;grab(e);if(Math.abs(v)<5)v=0;spins[k]=v;if(v)paused=false;update()}
-for(const [id,v] of [['faster',1],['slower',-1]]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);drive=v};b.onlostpointercapture=()=>drive=0;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter')drive=v};b.onkeyup=()=>drive=0}
+for(const [id,v] of [['faster',1],['slower',-1]]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);ride=false;glide=null;drive=v;flightText()};b.onlostpointercapture=()=>drive=0;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){ride=false;glide=null;drive=v;flightText()}};b.onkeyup=()=>drive=0}
+// letting go always stops you
+for(const n of ['pointerup','pointercancel','blur'])addEventListener(n,()=>{drive=0},true)
 $('save').onclick=()=>{draw();const a=document.createElement('a');a.href=canvas.toDataURL();a.download='EVERY-'+(sky?$('group').value.replace(' ','-'):'shadows')+'.png';a.click()}
 const leave=t=>parent!==window?parent.postMessage('closeNight'+t,'*'):location.href='./'
 if(parent!==window)$('home').onclick=e=>{e.preventDefault();leave('')}
@@ -383,7 +410,7 @@ canvas.onpointermove=e=>{
  if(!touches.has(e.pointerId))return
  touches.set(e.pointerId,[e.clientX,e.clientY])
  if(pinch&&touches.size===2){
-  const n=spread(),b=canvas.getBoundingClientRect();if(!fly){zoomAt(n.d/pinch.d,n.x,n.y);panX+=(n.x-pinch.x)/b.width;panY+=(n.y-pinch.y)/b.height;limit();showSpins()}
+  const n=spread(),b=canvas.getBoundingClientRect();if(fly){const d=ahead(),q=(n.d/pinch.d-1)*1.2;ride=false;glide=null;C=C.map((x,k)=>Math.max(-4,Math.min(4,x+d[k]*q)));flightText()}else{zoomAt(n.d/pinch.d,n.x,n.y);panX+=(n.x-pinch.x)/b.width;panY+=(n.y-pinch.y)/b.height;limit();showSpins()}
   pinch=n;draw();return
  }
  if(!drag)return
@@ -391,7 +418,7 @@ canvas.onpointermove=e=>{
  if(!drag[4]&&Math.hypot(x,y)<4)return
  drag[4]=1
  const a=drag[2]+x*.011,b=drag[3]+y*.011
- if(fly){lookX=drag[2]-x*.006;lookY=drag[3]-y*.006}else if(sky){yaw=a;pitch=b}else views[sel].splice(four?0:2,2,a,b)
+ if(fly){if(ride||glide){ride=false;glide=null;flightText()}lookX=drag[2]-x*.005;lookY=Math.max(-1.45,Math.min(1.45,drag[3]-y*.005))}else if(sky){yaw=a;pitch=b}else views[sel].splice(four?0:2,2,a,b)
  draw()
 }
 canvas.onpointerup=canvas.onpointercancel=e=>{

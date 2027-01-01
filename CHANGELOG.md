@@ -1,5 +1,18 @@
 # What’s new in EVERY
 
+## 2 January 2027 · A clear sky, and ways to find your way
+
+- **Start from nothing.** The hollow Reset button clears the screen to an empty sky and keeps your last creation in the Journal. Removing the last layer does the same.
+- **Match.** In Angle, make one layer the same size, angle, height, colour or spin as another, or its exact opposite. **Arrange all** puts every layer in a ring, row, tower, fan or tunnel.
+- **Spin** has a play and stop button for every layer, and a button to set each one upright.
+- The **Play** button at the top always starts something moving.
+- **Flying:** letting go always stops you, there is an edge so you can’t drift away, and an arrow points back to your sculpture. The star and 4D rooms have a map and a tour too.
+- **Piano:** tidier, with a Reset. **Music tools** has a Reset and a page called **What does what?**, where you can hear each thing.
+- Graffiti lettering on the buttons.
+- **Visit** in the field notes opens an exhibit by itself. It no longer swaps it into what you were making.
+- Fixed: a blank Discover or Library page after leaving Spectrum, Physics of Life or the laboratories.
+- Fixed: Journal pages that use the newer rooms went missing after a refresh. They come back by themselves, unless something else was saved after they vanished.
+
 ## 1 January 2027 · Real wood, and ivy
 
 - The bookcase is now wooden: walnut behind, oak shelves, and each name on the front edge of its shelf. It takes about half the space.
