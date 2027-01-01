@@ -1,5 +1,12 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Someone is singing
+
+- **The garden gate**, on the Discover bookcase. Lyle the lyrebird is singing on it. Catch him dancing, then follow him in. He is shy, and warms up if you sit still, hum or leave a note. Notes stay on your device.
+- **Music in the night sky**. Tap ♪ for slow chords. Press Play and each star rings as the spark reaches it, so every constellation has its own tune. Off until you turn it on.
+- The drawing for **The Mother Sky** now follows the real spiral arms. Tap anywhere to put a drawing away.
+- Discover has a cleaner heading.
+
 ## 2 January 2027 · The sky comes alive
 
 - Night sky has a **Play** button: the sky drifts, stars twinkle, shooting stars pass, and a spark draws the constellations. Touch the sky to pause.
