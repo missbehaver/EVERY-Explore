@@ -4,6 +4,7 @@
 
 - **Story time** in the night sky: full screen, and nothing but the story. It is read aloud with the words on screen and the constellations’ own melodies underneath. The sky moves to whoever is being talked about, and they act it out. One story leads to the next. Touch the sky to pause.
 - The people in the drawings are redrawn, and every figure has its **name** underneath.
+- **Play** in the bottom bar is now **Explore**, with a compass. In the night sky, the Story time button says what it is.
 
 ## 2 January 2027 · Read me the sky
 
