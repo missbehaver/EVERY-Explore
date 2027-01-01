@@ -1,5 +1,10 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Themes
+
+- Each part of Astra’s shelf has its own look: two lamps for What changed?, a velvet cinema for Film picks, and an observatory for After Dark. Surprise me is a present.
+- The start screen is a lit doorway at night, and each choice looks like where it leads.
+
 ## 2 January 2027 · Shadows, glass and a sketchbook
 
 - **Anything can cast a shadow.** Press Shadow in Make. Choose the floor or the wall, move the lamp, and string threads from the shadow to any layer you like.
