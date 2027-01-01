@@ -4,6 +4,7 @@
 
 - Pieces from Astra’s shelf show their own names, such as **Seven sails**, and say where they came from.
 - Layered creations without a name get one, such as Silver Comet. Tap **i**, then **Rename**, to choose your own.
+- Fixed: a piece’s name and its **Show me** button stayed after you moved on to something else.
 
 ## 2 January 2027 · Weave the sky
 
