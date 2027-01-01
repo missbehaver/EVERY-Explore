@@ -1,5 +1,18 @@
 # What’s new in EVERY
 
+## 2 January 2027 · The night sky, and a lyrebird
+
+- **Constellations** is now the whole night sky: 1,663 real stars and all 88 constellations. Look around, tap to meet them, join any star to any other, and turn it south up.
+- **Stars as layers.** Pick constellations, connect them, and send them to Make in their true places. There you can spin, tilt, colour and mirror each one, or slide **Real distances** to pull one apart. You can send your own drawing too.
+- **Star stories.** Ten new books on the Museum shelf, with stories from China, First Nations Australia, the Pacific, the ancient Middle East and Egypt, India, Greece and Rome, Africa, the Americas and the Arctic. Each one names where it comes from and links to a source.
+- **Dancing Lyrebird.** A lyrebird in 3D, from every side, with sixteen tail feathers and a dance based on what biologists have filmed.
+- **Start here** is now Harmonics, with seven short cards about the things that usually go unsaid, such as why it never stops moving.
+- **Every discovery says what it is.** Press the name at the top of any discovery by Astra or Claude.
+- **Back to centre**, next to Reset.
+- The row of tools in Make is smaller and holds more. Press **Edit** to choose which ones you keep.
+- **Play** now works in Moon Loom, the other field notes and most of the studies.
+- Fixed: Eleven Wishes could change the next thing you opened.
+
 ## 2 January 2027 · Light, life, and a fuller bookcase
 
 - **Spectrum** is now a dark room for playing with light. Split white light with a prism of water, glass or diamond and put it back together, aim a laser into water, follow a ray through a raindrop, or pop a soap bubble. Everything that was there before is still there.

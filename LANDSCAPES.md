@@ -253,3 +253,7 @@ Settings show the default and the range. **Reaches** is how far the shape goes f
 | Composition · visual balance | Focal point X 33 (-90–90); Focal point Y 26 (-70–70); Guides: Thirds, Centre, None | -1 to 1 | -0.78 to 0.78 | 0 to 0 |
 | Colour theory · harmony wheel | Hue ° 20 (0–359); Palette: Complementary, Analogous, Triadic, Split complementary | -0.98 to 0.98 | -0.98 to 0.98 | 0 to 0 |
 | Electrostatics · the turning sphere | View: Machine, Field arrows; Rotation speed 28 (0–90); Charges: Opposite, Both positive; Half separation 0.52 (0.28–0.82) | -0.92 to 0.92 | -1.06 to 1.06 | -0.76 to 0.76 |
+| Constellation | Constellation, one of the 88 Latin names (Crux); Real distances 0 (0–1); Star glow 1 (0.4–2) | -0.95 to 0.95 | -0.95 to 0.95 | 0 to 0, or -1.1 to 1.1 with Real distances at 1 |
+| Your own constellation | Real distances 0 (0–1); Star glow 1 (0.4–2). Add `"mine": [[a,b],…]`, pairs of star numbers from `night-sky.js` | -0.95 to 0.95 | -0.95 to 0.95 | 0 to 0 |
+| The whole night sky | Light up, Nothing or one of the 88 names; Lines 1 (0–1); Star glow 1 (0.4–2) | -1 to 1 | -1 to 1 | -1 to 1 |
+| Superb lyrebird | Move, one of: The whole dance, Stand still, Veil and side-step, Mohawk and hop, Slow turn; Tail up 0.25 (0–1); Tempo 1 (0.3–1.8) | -1.3 to 1 | -0.6 to 1.1 | -1 to 1 |

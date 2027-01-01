@@ -10,7 +10,7 @@ Play an A. Draw its vibration as a wave. Let one wave move a point from side to 
 
 What happens if you change just one number?
 
-EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 130 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
+EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 134 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
 
 **[Visitor safety & privacy](safety.html)** — guidance on motion, flashing patterns, sound, microphone permissions and sharing.
 
@@ -18,7 +18,7 @@ EVERY is an interactive museum of sound, geometry, nature and the universe. Expl
 
 Tap **How to explore** for an 80-second introduction with captions. It starts silent, and you can close it at any time. **How to** stays with the tabs, so it is there whenever you want it. Or wander off on your own. There is no correct way to explore.
 
-To play offline, download [index.html](index.html) and open the saved file in a browser. The introduction video needs a connection or the `media` folder. Without it, the written steps open instead. GitHub’s file viewer shows the source.
+To play offline, download [index.html](index.html) and open the saved file in a browser. The introduction video needs a connection or the `media` folder, and the night sky needs `sky.html`, `night-sky.js` and `projections.html` beside it. Without it, the written steps open instead. GitHub’s file viewer shows the source.
 
 - **Museum → Follow A4** takes you from one piano key through harmonics, geometry, ripples, light and the mathematics of waves.
 - **Museum → Electrostatics** lets you turn a model sphere, see charge separation and move a probe around two charges. Change one sign and check the midpoint. Can the electric field vanish while both charges are still there?
@@ -53,3 +53,9 @@ The museum processes local music and microphone input in your browser. The hoste
 See [what’s new](CHANGELOG.md).
 
 *What did you notice?*
+
+## Star data
+
+- Star positions, brightness, colours and distances come from the [HYG Database](https://github.com/astronexus/HYG-Database) v4.1 by David Nash, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). EVERY uses a selection of 1,663 stars, in `night-sky.js` and inside `index.html`. That selection is shared under the same licence.
+- Constellation lines come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, under the BSD 3-Clause licence. See [fonts/d3-celestial-LICENSE.txt](fonts/d3-celestial-LICENSE.txt).
+- The star stories are short retellings. Each one links to its source. Stories from First Nations peoples belong to those peoples, and are told here only from accounts they or their collaborators have already made public.
