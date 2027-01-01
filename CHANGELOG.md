@@ -1,5 +1,12 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Every story, drawn in the stars
+
+- Every star story has a **drawing** that draws itself in its real place in the sky: the emu, the llama, the ship, the hand and more. They are simple outlines of our own, to help you find them.
+- **Auto-play** rides through every story with music. **Full screen** gives you only the sky, with switches for lines, names, drawings and motion.
+- The ride is richer: glowing stars, coloured mist, and each star’s name and distance as you pass.
+- Weaving is easier. Tap a numbered star to remove that constellation or go to it, and **Fly through** the middle of the threads. Music plays while you fly.
+
 ## 2 January 2027 · Lyle’s Lyreland
 
 - The garden gate is now **Lyle’s Lyreland**: a carved arbour with moving stained glass, climbing flowers, two urns and falling petals. A fairy-wren, a rosella and an echidna pop by. Fill Lyle’s bowl and he comes for a drink.
