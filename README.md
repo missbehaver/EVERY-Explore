@@ -40,7 +40,7 @@ Free, no accounts or downloads. No maths expertise needed, just curiosity.
 
 I’d love to learn alongside u. Feedback, suggestions and pictures welcome. :)
 
-Created by MissBehave in collaboration with Astra and Claude AI.
+Created by Missbehave in collaboration with Astra and Claude AI.
 
 ✨ 𝓦𝓱𝓪𝓽 𝓭𝓲𝓭 𝓾 𝓷𝓸𝓽𝓲𝓬𝓮? 🦋✨
 
