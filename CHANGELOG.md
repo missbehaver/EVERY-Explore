@@ -17,7 +17,7 @@
 ## 2 January 2027 · Claude’s laser room, and follow any note
 
 - **Laser through water** is now a whole **laser room**. Choose from nine vessels: square, round, oval, triangle, hexagon, octagon, lens, star and heart, filled with water, oil or air.
-- Look from the **side** and watch light reflect off the underside of the water surface. Put the vessel in a **square room, close to a corner**, and see how much brighter the pattern is on the two nearest walls. Or make the walls **mirrors** and count the bounces.
+- Look from the **side** and watch light reflect off the underside of the water surface. Put the vessel in a **square room, close to a corner**, and measure how bright its pattern is on the two nearest walls. Moving closer helps a square vessel, but a round one focuses its light like a lens, so it can be brightest further out. Or make the walls **mirrors** and count the bounces.
 - **Follow A4** can now follow **any note** from C2 to C7. Every step, sound and number changes to match.
 - Flying in **full screen** has a small **‹ layer ›** switch at the top, so you can choose which layer to ride without leaving full screen.
 
