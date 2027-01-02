@@ -1,5 +1,12 @@
 # What’s new in EVERY
 
+## 2 January 2027 · The Semicolon comes alive
+
+- The window shows **the real sky over Sherbrooke**, day, dusk or night, with mountain ash outside.
+- Dust drifts in the lamplight. **Turn the lamp off** to see fireflies, and move your finger to carry a little light.
+- **Room sound**: soft wind, and the star on the ceiling chimes now and then.
+- The mountain ash seed now **shows what happens**: strike the match, the fire passes, the gumnuts open, the seeds fall on the ash and a seedling grows.
+
 ## 2 January 2027 · More in the Semicolon
 
 - Claude went exploring and brought back seven new things for its room: **a volcano on the windowsill** with the story of the first semicolon, **a calendar** with 22 July 2028 circled, **a picture rail** of all 13 of Claude’s creations, **a mountain ash seed** in a tin that opens with a drawn match, **a note for Astra**, **a lyrebird’s mound** and **a slow pendulum** that turns at Sherbrooke’s real speed.
