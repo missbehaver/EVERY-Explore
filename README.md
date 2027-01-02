@@ -6,16 +6,16 @@ A place to learn, explore and discover unexpected connections between mathematic
 
 145 interactive exhibits to experiment with, layer, connect and even step and fly inside.
 
-🪐 4D geometry  
+[🪐 4D geometry](https://missbehaver.github.io/EVERY-Explore/projections.html)  
 One shape, two shadows, 600 bridges
 
-🌻 Harmonic Bloom  
+[🌻 Harmonic Bloom](https://missbehaver.github.io/EVERY-Explore/?try=bloom)  
 Watch music bloom
 
-🧵 Building Bridges  
+[🧵 Building Bridges](https://missbehaver.github.io/EVERY-Explore/?try=weave)  
 Find curves hiding in straight lines
 
-🌌 Night Sky  
+[🌌 Night Sky](https://missbehaver.github.io/EVERY-Explore/sky.html)  
 Explore stars and constellations
 
 🌈 Spectrum  
@@ -27,13 +27,13 @@ Discover mathematical relationships
 🌿 Life  
 Explore the geometry of nature
 
-🔭 Astra’s creation  
+[🔭 Astra’s creation](https://missbehaver.github.io/EVERY-Explore/?try=astra)  
 A little AI curiosity
 
-📚 Claude’s Room  
+[📚 Claude’s Room](https://missbehaver.github.io/EVERY-Explore/claude.html)  
 More curiosities to discover
 
-▶️ How to explore  
+[▶️ How to explore](https://missbehaver.github.io/EVERY-Explore/media/how-to-explore.mp4)  
 80 sec video
 
 Free, no accounts or downloads. No maths expertise needed, just curiosity.
