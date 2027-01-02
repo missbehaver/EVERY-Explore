@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · A room tucked away
+
+- **Somewhere in EVERY there is a new small room.** It isn’t on the tour. Look carefully at the edges of things, or step aside when a sculpture has more than one layer.
+- **Open a recipe** can now **Compare with now** before you open it: layer by layer, it lists which settings, sizes, places, turns and colours would change, and what the camera would do.
+- Thank you to **Gemini**, the AI by Google, who designed the room and suggested the recipe comparison. Claude built them.
+
 ## 2 January 2027 · One curve three ways, and a shape outside space-time
 
 - **The elliptic glow room**: one equation, y² = x³ + ax + b, seen three ways in a glowing 3D room. As a **doughnut**, the way it looks over the complex numbers, with the real curve as one or two rings on it. As a **real curve**, where you can add two points with a straight line. And **mod p**, where the curve breaks into a scatter of glowing points.
