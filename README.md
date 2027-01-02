@@ -25,6 +25,7 @@ To play offline, download [index.html](index.html) and open the saved file in a 
 - **Eight new rooms** covers chemistry, biology, perception, probability, Earth sciences, ecology, language and art. Try the reversible cube, a fungal network or the birthday experiment.
 - **Maths** lets you keep several studies together. Explore elliptic curves, modular forms and the Langlands programme, or add a curve to a sculpture.
 - **Laboratories** lets one experiment control another. **4D** opens 32 rotating wireframes. Try following one corner of a tesseract.
+- **4D shadows** shows one shape from two angles, joined by a bridge at every corner. Name each projection, cell-first, face-first, edge-first or vertex-first, and see which numbers never change. Then try **When identity becomes spaghetti**. Suggested by u/RockyCopperbranch on r/mathpics.
 
 ### Make it your own
 

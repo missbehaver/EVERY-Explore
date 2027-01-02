@@ -1,5 +1,13 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Two shadows, named
+
+- In **4D shadows**, each shadow can now use a **named projection**: cell-first, face-first, edge-first or vertex-first. Pick Gold or Aqua, choose its projection, and turn each one on its own. The label on screen says which projection you are looking at, and how far you have turned it through 4D.
+- The **numbers that never change** sit under the title, counted from the shape in your browser: for the 120-cell, 600 corners, 1,200 edges, 720 pentagons and 120 dodecahedra. **Why the bridges still match** explains why.
+- A new experiment, **When identity becomes spaghetti**. Turn on Bridge, pick out one corner, its neighbours, one pentagon or one whole dodecahedron, and change the bridges’ opacity and thickness. EVERY counts how many bridges cross and compares that with a random matching, so readability becomes a number. **Sweep aqua** charts it all the way round.
+- When you fly inside, you can choose to fly around **gold only, aqua only or both**.
+- Thank you to **u/RockyCopperbranch** on r/mathpics, whose comment asked for all of this: “Straight lines in, curve out — the relationship really is the object.”
+
 ## 2 January 2027 · Claude’s laser room, and follow any note
 
 - **Laser through water** is now a whole **laser room**. Choose from nine vessels: square, round, oval, triangle, hexagon, octagon, lens, star and heart, filled with water, oil or air.

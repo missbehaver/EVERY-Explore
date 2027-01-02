@@ -31,17 +31,24 @@ body.flight :is(header,section,#grip,nav){display:none}
 @media(min-width:851px){body{max-width:1500px;margin:auto}section{max-height:34dvh}}
 @media(max-height:480px){nav{display:none}header{padding-block:3px}section{max-height:44dvh}}
 @media(prefers-reduced-motion:reduce){body[data-room=shadows] #brand{animation:none}}
+#facts13{margin:0 auto 6px;max-width:640px;color:var(--hot);font:600 12.5px/1.4 Orbitron,system-ui;letter-spacing:.02em}
+#proj13{max-width:190px}
+#spag13{max-width:640px;margin:6px auto;padding:6px 4px;border-top:1px solid var(--line)}
+#spag13 h2{margin:2px 0 6px;font:600 13px/1.3 Orbitron,system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--glow)}
+#tangle13{margin:4px auto;color:var(--ink);font-size:13.5px;min-height:1.4em}
+#chart13{position:static;display:block;width:100%;height:auto;max-width:640px;margin:4px auto;cursor:pointer;touch-action:manipulation;border:1px solid var(--line)}
+#spag13 select{max-width:220px}
 </style>
 <header><a href="./" id="home" aria-label="Back to EVERY">‹</a><strong id="brand">4D shadows</strong><div><button id="back" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button><button id="redo" aria-label="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16"/></svg></button></div></header>
-<main><canvas aria-label="Drag with one finger to turn. Use two fingers to move and zoom."></canvas><div id="read" aria-hidden="true"></div><button id="exit" hidden>Exit flight</button><canvas id="map" hidden tabindex="0" role="button" aria-label="Flight map. Tap a place to fly there. Press Enter to face the shapes."></canvas><div class="air" hidden><button id="faster">Forward</button><button id="slower">Back</button></div><div class="air left" hidden><button id="tour">Tour</button><button id="find">Find it</button></div></main>
+<main><canvas aria-label="Drag with one finger to turn. Use two fingers to move and zoom."></canvas><div id="read" aria-hidden="true"></div><button id="exit" hidden>Exit flight</button><canvas id="map" hidden tabindex="0" role="button" aria-label="Flight map. Tap a place to fly there. Press Enter to face the shapes."></canvas><div class="air" hidden><button id="faster">Forward</button><button id="slower">Back</button></div><div class="air left" hidden><select id="flyTo13" aria-label="Which shadow to fly around"><option value="0">Both shadows</option><option value="-1">Gold only</option><option value="1">Aqua only</option></select><button id="tour">Tour</button><button id="find">Find it</button></div></main>
 <div id="grip" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize the controls"><i></i></div>
-<section><h1 id="title">One shape, two shadows</h1><p id="hint" aria-live="polite"></p>
+<section><h1 id="title">One shape, two shadows</h1><p id="hint" aria-live="polite"></p><p id="facts13"></p>
 <div id="lab">
 <footer class="go"><button id="goGold">Gold</button><button id="goAqua">Aqua</button><button id="goBoth">Both</button></footer>
 <label class="dial">Gold speed <input id="spinG" type="range" min="-90" max="90"><output id="outG"></output></label>
 <label class="dial">Aqua speed <input id="spinA" type="range" min="-90" max="90"><output id="outA"></output></label>
-<footer><select id="form" aria-label="Four-dimensional shape"></select><button id="cast">Cast shadow</button><button id="trails">Trails</button><button id="bridge">Bridge</button><button id="overlap">Overlap</button></footer>
-<label class="dial" id="threadRow" hidden>Threads <input id="threads" type="range" min="1" max="100" value="100"><output id="outT"></output></label>
+<footer><select id="form" aria-label="Four-dimensional shape"></select><select id="proj13" aria-label="Projection of the picked shadow"></select><button id="cast">Cast shadow</button><button id="trails">Trails</button><button id="bridge">Bridge</button><button id="overlap">Overlap</button></footer>
+<label class="dial" id="threadRow" hidden>Threads <input id="threads" type="range" min="1" max="100" value="100"><output id="outT"></output></label><div id="spag13" hidden><h2>When identity becomes spaghetti</h2><footer><select id="group13" aria-label="Which bridges to pick out"></select><button id="next13">Another</button><button id="sweep13">Sweep aqua</button></footer><label class="dial">Opacity <input id="alpha13" type="range" min="5" max="100" value="100"><output id="outA13"></output></label><label class="dial">Thickness <input id="width13" type="range" min="3" max="40" value="10"><output id="outW13"></output></label><p id="tangle13" aria-live="polite"></p><canvas id="chart13" width="640" height="150" hidden role="img" aria-label="Readability as aqua turns through four dimensions"></canvas><details><summary>Can readability be measured?</summary><p>One honest measure is <b>crossings</b>: how many pairs of bridges cross each other on screen. Two bridges cross when their corners swap order between the shadows. When aqua is an exact copy of gold, every bridge is parallel and nothing crosses. To know when crossings have become spaghetti, EVERY also counts them for a <b>random matching</b> of the same corners. That one is never drawn, because the real bridges always join a corner to itself. Readability is 1 − real crossings ÷ random crossings: 100% is perfectly parallel, 0% means the true bridges are as tangled as random ones.</p><p>Sweep aqua turns only the aqua shadow through 4D, one degree step at a time, and draws the readability at every angle. Tap the chart to stop aqua at that angle. There is no single cliff. Readability falls steadily as aqua turns away, and past a point the true bridges can cross even more often than random ones would. It depends on the projection you chose, the layout and the zoom, so it measures what you see, not the shape.</p></details></div><details id="why13"><summary>Why the bridges still match</summary><p>Each shadow is a function of the same corners. A bridge joins corner k in gold to corner k in aqua. Two corners share an edge in one shadow exactly when they share one in the other, because an edge belongs to the shape, not to the view. So changing the projection or turning a shadow moves points around, but it never adds or removes a corner, an edge, a face or a cell. The counts above are recomputed from the shape here in your browser, and they always stay the same. V − E + F − C = 0 holds for every one of these shapes.</p><p><b>Cell-first</b> puts the centre of one cell on the line of sight, so the projection is centred on a cell. <b>Face-first</b>, <b>edge-first</b> and <b>vertex-first</b> do the same for a face, an edge or a corner. You see each in perspective, from a point beyond it. Turning a shadow through 4D moves that point away, and the label says by how much. Turning in 3D only turns the shadow, so the projection keeps its name.</p></details>
 <footer><button id="gold">Pick Gold</button><button id="blue">Pick Aqua</button><button id="three">Turn in 3D</button><button id="four">Turn in 4D</button></footer>
 <label class="dial">Turn <input id="angle" type="range" min="0" max="360"><span id="deg"></span></label>
 </div>
@@ -163,6 +170,70 @@ const poly4=(()=>{
 })()
 
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),form=$('form')
+// Named projections. Rotate the shape so that one cell, face, edge or corner centre points along w, the line of sight.
+const proj13=(()=>{
+ const names={cell:'Cell-first',face:'Face-first',edge:'Edge-first',vertex:'Vertex-first',free:'Free turn'}
+ const mid=(p,list)=>list.reduce((a,i)=>a.map((x,k)=>x+p[i][k]/list.length),[0,0,0,0])
+ const unit=v=>{if(!v)return null;const h=Math.hypot(...v);return h>1e-9?v.map(x=>x/h):null}
+ function adj(id){const {p,edges}=poly4.get(id),n=p.map(()=>new Set());for(const [i,j] of edges){n[i].add(j);n[j].add(i)}return n}
+ function triangle(id){const n=adj(id);for(let i=0;i<n.length;i++)for(const j of n[i])for(const k of n[j])if(n[i].has(k))return mid(poly4.get(id).p,[i,j,k])}
+ function tetra(id){const n=adj(id);for(let i=0;i<n.length;i++)for(const j of n[i])for(const k of n[j])if(n[i].has(k))for(const l of n[k])if(n[i].has(l)&&n[j].has(l))return mid(poly4.get(id).p,[i,j,k,l])}
+ // Shapes 0 to 5: tesseract, 5-cell, 16-cell, 24-cell, 600-cell, 120-cell. The 5-cell is not centred, so it keeps corners and edges.
+ function dir(id,key){
+  const {p,edges}=poly4.get(id)
+  if(key==='vertex')return unit(p[0])
+  if(key==='edge')return unit(mid(p,edges[0]))
+  if(key==='face')return unit(id===0?[1,1,0,0]:id===5?mid(poly4.get(4).p,poly4.get(4).edges[0]):[2,3,4].includes(id)?triangle(id):null)
+  if(key==='cell')return unit(id===0?[1,0,0,0]:id===2?tetra(2):id===3?[1,1,0,0]:id===4?poly4.get(5).p[0]:id===5?poly4.get(4).p[0]:null)
+  return null
+ }
+ const keys=id=>['cell','face','edge','vertex','free'].filter(k=>k==='free'||dir(id,k))
+ const cache=new Map()
+ function matrix(id,key){
+  const tag=id+key;if(cache.has(tag))return cache.get(tag)
+  const u=dir(id,key),e=[0,0,0,1];let M=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
+  if(u){const v=unit(u.map((x,k)=>x-e[k]));if(v){M=M.map((r,i)=>r.map((x,j)=>x-2*v[i]*v[j]));M[0]=M[0].map(x=>-x)}}// a reflection, then a flip, makes a rotation
+  cache.set(tag,M);return M
+ }
+ function project(j,id,a,t){
+  const key=views[j][4]||'free'
+  if(key==='free'||!dir(id,key))return poly4.project(id,a,0,t)
+  const {p,edges}=poly4.get(id),M=matrix(id,key)
+  const planes=[[0,3,a],[1,2,a*.59],[0,2,.57+t]].map(([j,k,q])=>[j,k,Math.cos(q),Math.sin(q)])
+  return {edges,points:p.map(u=>{let v=M.map(r=>r[0]*u[0]+r[1]*u[1]+r[2]*u[2]+r[3]*u[3]);for(const [j,k,c,s] of planes){let x=v[j],y=v[k];v[j]=x*c-y*s;v[k]=x*s+y*c}const f=1/(3.6-v[3]);return [v[0]*f,v[1]*f,v[2]*f,v[3]]})}
+ }
+ function label(j){const id=+form.value,key=views[j][4]||'free';if(key==='free'||!dir(id,key))return names.free;const deg=Math.round(((views[j][0]*180/Math.PI)%360+360)%360);return names[key]+(deg&&deg!==360?' · turned '+(deg>180?deg-360:deg)+'° in 4D':'')}
+ // Count what never changes. Faces and cells are found from the dual directions, and each must pick out the right number of corners.
+ const facts=new Map()
+ function near(id,dirs,k){const {p}=poly4.get(id);let ok=0;for(const d of dirs){const u=unit(d),dots=p.map(x=>x[0]*u[0]+x[1]*u[1]+x[2]*u[2]+x[3]*u[3]),top=Math.max(...dots),c=dots.filter(x=>x>top-1e-6).length;if(c===k)ok++}return ok===dirs.length?ok:NaN}
+ function cliques(id,size){const n=adj(id);let c=0;for(let i=0;i<n.length;i++)for(const j of n[i])if(j>i)for(const k of n[j])if(k>j&&n[i].has(k)){if(size===3){c++;continue}for(const l of n[k])if(l>k&&n[i].has(l)&&n[j].has(l))c++}return c}
+ function count(id){
+  if(facts.has(id))return facts.get(id)
+  const {p,edges}=poly4.get(id),sq=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(const a of [-1,1])for(const b of [-1,1]){const v=[0,0,0,0];v[i]=a;v[j]=b;sq.push(v)}
+  const ax=[0,1,2,3].flatMap(i=>[-1,1].map(s=>{const v=[0,0,0,0];v[i]=s;return v}))
+  let F=null,C=null,faceKind='',cellKind=''
+  if(id===0){F=near(0,sq,4);C=near(0,ax,8);faceKind='squares';cellKind='cubes'}
+  else if(id===1){F=cliques(1,3);C=cliques(1,4);faceKind='triangles';cellKind='tetrahedra'}
+  else if(id===2){F=cliques(2,3);C=cliques(2,4);faceKind='triangles';cellKind='tetrahedra'}
+  else if(id===3){F=cliques(3,3);C=near(3,sq,6);faceKind='triangles';cellKind='octahedra'}
+  else if(id===4){F=cliques(4,3);C=cliques(4,4);faceKind='triangles';cellKind='tetrahedra'}
+  else if(id===5){const d=poly4.get(4);F=near(5,d.edges.map(e=>mid(d.p,e)),5);C=near(5,d.p,20);faceKind='pentagons';cellKind='dodecahedra'}
+  const out={V:p.length,E:edges.length,F,C,faceKind,cellKind,euler:F!=null&&C!=null?p.length-edges.length+F-C:null}
+  facts.set(id,out);return out
+ }
+ function groups(id){return {corner:true,star:true,face:id===5,cell:id===5}}
+ function members(id,kind,k){
+  const {p}=poly4.get(id),n=adj(id),V=p.length
+  if(kind==='corner')return [k%V]
+  if(kind==='star'){const i=k%V;return [i,...n[i]]}
+  if(id!==5)return []
+  const d=poly4.get(4),u=kind==='face'?unit(mid(d.p,d.edges[k%d.edges.length])):unit(d.p[k%d.p.length])
+  const dots=p.map(x=>x[0]*u[0]+x[1]*u[1]+x[2]*u[2]+x[3]*u[3]),top=Math.max(...dots)
+  return dots.map((x,i)=>x>top-1e-6?i:-1).filter(i=>i>=0)
+ }
+ return {names,keys,project,label,count,groups,members,dir}
+})()
+let spag13={kind:'all',k:0,alpha:1,width:1,lay:null},fly13=0
 poly4.list.forEach(({name},i)=>form.add(new Option(name,i)))
 const tau=Math.PI*2,rad=Math.PI/180,{sin,cos}=Math
 const skies=SKY.c.map(c=>{const ids=[...new Set(c[5].flat())],S=ids.map(i=>SKY.s[i]),far=S.map(x=>x[3]).filter(Boolean).sort((a,b)=>a-b),m=far[far.length>>1]||300,v=S.map(x=>{const r=x[0]/100*Math.PI/180,d=x[1]/100*Math.PI/180;return [Math.cos(d)*Math.cos(r),Math.cos(d)*Math.sin(r),Math.sin(d)]}).reduce((a,x)=>a.map((n,k)=>n+x[k]),[0,0,0]),h=Math.hypot(...v)
@@ -191,6 +262,11 @@ function update(){
  $('brand').textContent=sky?'Constellations':'4D shadows'
  $('lab').hidden=sky;$('sky').hidden=$('sources').hidden=!sky;$('undo').hidden=!trace;$('threadRow').hidden=!bridge;{const n=poly4.get(+form.value).p.length;$('threads').value=share;$('outT').textContent=threadCount(n)+' of '+n}
  $('title').textContent=sky?$('group').value:'One shape, two shadows'
+ {const id=+form.value,P=$('proj13'),ks=proj13.keys(id),key=views[sel][4]&&ks.includes(views[sel][4])?views[sel][4]:'free';if(P.dataset.id!==String(id)){P.replaceChildren(...ks.map(k=>new Option(proj13.names[k]+(k==='free'?' (as before)':''),k)));P.dataset.id=id}P.value=key;P.hidden=sky
+  const c=proj13.count(id),n=x=>x.toLocaleString('en');$('facts13').hidden=sky;$('why13').hidden=sky
+  $('facts13').textContent=n(c.V)+' corners · '+n(c.E)+' edges'+(c.F!=null&&Number.isFinite(c.F)?' · '+n(c.F)+' '+c.faceKind:'')+(c.C!=null&&Number.isFinite(c.C)?' · '+n(c.C)+' '+c.cellKind:'')+(c.euler===0?' · V − E + F − C = 0 ✓':'')+'  ·  '+(sel?'Aqua':'Gold')+' is '+proj13.label(sel).toLowerCase()
+  $('spag13').hidden=sky||!bridge;const G=$('group13'),g=proj13.groups(id),opts=[['all','All bridges'],['corner','One corner'],['star','A corner and its neighbours'],...(g.face?[['face','One pentagon']]:[]),...(g.cell?[['cell','One dodecahedron']]:[])];if(G.dataset.id!==String(id)){G.replaceChildren(...opts.map(([k,t])=>new Option(t,k)));G.dataset.id=id}if(!opts.some(o=>o[0]===spag13.kind))spag13.kind='all';G.value=spag13.kind;$('next13').disabled=spag13.kind==='all'
+  $('outA13').textContent=Math.round(spag13.alpha*100)+'%';$('outW13').textContent=spag13.width.toFixed(1)+'×'}
  for(const [id,on] of Object.entries({bridge,overlap,trails,gold:sel===0,blue:sel===1,three:!four,four,names,lines,trace}))$(id).setAttribute('aria-pressed',on)
  const group=skies[$('group').selectedIndex],star=group.stars[focus]
  $('hint').textContent=sky?(trace?'Tap stars in order to draw a path. Turn the sky to see it in depth.':star?(star[0]||'This star')+(star[5]?' · about '+star[5].toLocaleString('en')+' light-years from Earth.':' · too far away for a good distance.'):depth?'Drag to look around. Tap Earth to bring the pattern back together.':'Tap a star for its distance. Pinch to zoom. Slide Viewpoint to see how far apart they really are.'):(bridge?threadCount(poly4.get(+form.value).p.length)+(threadCount(poly4.get(+form.value).p.length)>1?' threads join':' thread joins')+' matching corners.': 'Tap a shape, then drag to turn it. '+(four?'This turns it through 4D.':'Pinch to zoom.'))
@@ -205,7 +281,7 @@ function tick(t){
  draw();if(fly)drawMap();raf=requestAnimationFrame(tick)
 }
 // Flying. C is where you are; lookX and lookY are where you look.
-const gapF=.55,pathAt=t=>sky?[1.35*sin(t),.3*sin(2*t),1.35*cos(t)]:[1.25*sin(t),.16*sin(3*t),.95*sin(2*t)],ahead=()=>[sin(lookX)*cos(lookY),-sin(lookY),-cos(lookX)*cos(lookY)]
+const gapF=.55,pathAt=t=>sky?[1.35*sin(t),.3*sin(2*t),1.35*cos(t)]:fly13?[fly13+.55*sin(t),.1*sin(3*t),.8*cos(t)]:[1.25*sin(t),.16*sin(3*t),.95*sin(2*t)],ahead=()=>[sin(lookX)*cos(lookY),-sin(lookY),-cos(lookX)*cos(lookY)]
 const near=(a,b)=>b+Math.atan2(sin(a-b),cos(a-b)),facing=(from,to)=>{const d=to.map((x,k)=>x-from[k]),f=Math.hypot(d[0],d[2]);return f<.02?[lookX,lookY]:[Math.atan2(d[0],-d[2]),Math.atan2(-d[1],f)]}
 function pilot(dt){
  if(glide){glide.u=Math.min(1,glide.u+dt/(glide.fast?.01:1.5));const e=glide.u*glide.u*(3-2*glide.u);C=glide.from.map((x,k)=>x+(glide.to[k]-x)*e);lookX=glide.a[0]+(glide.b[0]-glide.a[0])*e;lookY=glide.a[1]+(glide.b[1]-glide.a[1])*e;if(glide.u>=1)glide=null;return}
@@ -214,7 +290,7 @@ function pilot(dt){
 }
 function flyTo(to,look){ride=false;const a=[lookX,lookY];glide={u:0,from:C.slice(),to,a,b:[near(look[0],a[0]),look[1]],fast:matchMedia('(prefers-reduced-motion: reduce)').matches};flightText()}
 function flightText(){$('tour').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ride?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')+'"/></svg>Tour';$('tour').setAttribute('aria-label',ride?'Pause the tour':'Follow the tour path');$('tour').setAttribute('aria-pressed',ride);$('read').textContent=ride?'TOUR · FOLLOWING THE DOTTED PATH':'FREE FLIGHT · DRAG TO LOOK, HOLD FORWARD, OR TAP THE MAP'}
-function mapPoints(){const out=[];(sky?[stellar()]:views.map(([a,t,r,b])=>({points:poly4.project(+form.value,a,0,t).points.map(p=>turn(p,r,b))}))).forEach(({points},j)=>points.forEach(p=>out.push([p[0]+(sky||overlap?0:(j?1:-1)*gapF),p[1],p[2],j])));return out}
+function mapPoints(){const out=[];(sky?[stellar()]:views.map(([a,t,r,b],j)=>({points:proj13.project(j,+form.value,a,t).points.map(p=>turn(p,r,b))}))).forEach(({points},j)=>points.forEach(p=>out.push([p[0]+(sky||overlap?0:(j?1:-1)*gapF),p[1],p[2],j])));return out}
 const mapR=1.75
 function drawMap(){
  const c=$('map'),S=c.clientWidth;if(!S)return;const k=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(S*k)){c.width=c.height=Math.round(S*k)}
@@ -261,7 +337,7 @@ function draw(){
  const scale=(overlap?.57:wide?Math.min(.58,w/h*.302):.369)*m
  let edges
  const sets=sky?[stellar()]:views.map(([a,t,r,b],j)=>{
-  let obj=poly4.project(+form.value,a,0,t)
+  let obj=proj13.project(j,+form.value,a,t)
   return {points:obj.points.map(p=>turn(p,r,b)),edges:obj.edges}
  })
  const screen=([x,y,z])=>[w/2+x*m*.76/z,h/2+y*m*.76/z]
@@ -278,7 +354,7 @@ function draw(){
   let prev=projected[j]
   const count=Math.min(240,Math.max(30,Math.floor(7600/n)))
   for(let u=1;u<=count;u++){
-   const f=u/count,q=poly4.project(+form.value,a-f*2.8,0,t).points
+   const f=u/count,q=proj13.project(j,+form.value,a-f*2.8,t).points
    const next=q.map(p=>{let [x,y]=turn(p,r,b);return [w/2+panX*w+zoom*(s*dx+x*scale),h/2+panY*h+zoom*(s*dy+y*scale)]})
    ctx.beginPath()
    next.forEach(([x,y],i)=>{ctx.moveTo(...prev[i].slice(0,2));ctx.lineTo(x,y)})
@@ -296,9 +372,12 @@ function draw(){
   }
   ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1])
  }
+ spag13.lay={w,h,dx,dy,scale,projected}
+ const pick13=!sky&&bridge&&spag13.kind!=='all'?new Set(proj13.members(+form.value,spag13.kind,spag13.k)):null
  if(!sky&&bridge){
-  ctx.strokeStyle='#ff4fc0';ctx.globalAlpha=Math.min(.75,5.6/Math.sqrt(threadCount(raw[0].length)));ctx.lineWidth=1.4*D
-  ctx.beginPath();raw[0].forEach((_,i)=>{if(threadOn(i,raw[0].length))link(0,i,1,i)});ctx.stroke()
+  ctx.strokeStyle='#ff4fc0';ctx.globalAlpha=Math.min(.75,5.6/Math.sqrt(threadCount(raw[0].length)))*spag13.alpha*(pick13?.18:1);ctx.lineWidth=1.4*D*spag13.width
+  ctx.beginPath();raw[0].forEach((_,i)=>{if(threadOn(i,raw[0].length)&&!pick13?.has(i))link(0,i,1,i)});ctx.stroke()
+  if(pick13){ctx.strokeStyle='#fff3c4';ctx.globalAlpha=Math.max(.5,spag13.alpha);ctx.lineWidth=2.6*D*spag13.width;ctx.beginPath();for(const i of pick13)link(0,i,1,i);ctx.stroke()}
  }
  sets.forEach(({edges},j)=>{
   const color=sky?'#80d6ff':j?'#00f0ff':'#ffae42',dense=edges.length>500
@@ -322,7 +401,9 @@ function draw(){
    }
   })
  })
+ if(pick13){ctx.strokeStyle='#ffffff';ctx.globalAlpha=.95;ctx.lineWidth=2.4*D;ctx.beginPath();sets.forEach(({edges},j)=>{for(const [i,k] of edges)if(pick13.has(i)&&pick13.has(k))link(j,i,j,k)});ctx.stroke();ctx.fillStyle='#fff3c4';for(const j of [0,1])for(const i of pick13){const q=projected[j][i];if(q&&(!fly||raw[j][i][2]>=.045)){ctx.beginPath();ctx.arc(q[0],q[1],4.5*D,0,7);ctx.fill()}}}
  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1
+ if(!sky&&!fly){const f=Math.max(18*D,canvas.width/Math.max(1,canvas.clientWidth)*11);ctx.font='600 '+f+'px Orbitron, system-ui';ctx.textAlign='center';sets.forEach((_,j)=>{const P=projected[j];let x=0,top=Infinity;for(const q of P){x+=q[0]/P.length;top=Math.min(top,q[1])}const y=Math.max(f*1.2,top-f*.8);ctx.fillStyle=j?'#8ff8ff':'#ffc987';ctx.globalAlpha=.95;ctx.fillText((j?'AQUA · ':'GOLD · ')+proj13.label(j).toUpperCase(),overlap?w/2:x,overlap?f*(1.3+1.3*j):y)});ctx.globalAlpha=1;ctx.textAlign='start'}
  if(sky&&names&&!fly){
   const font=Math.max(21*D,canvas.width/canvas.clientWidth*12)
   ctx.font='600 '+font+'px Orbitron, system-ui';ctx.fillStyle='#fff3dc';ctx.textAlign='center'
@@ -340,10 +421,10 @@ function draw(){
 }
 const moving=()=>fly||!paused&&((sky?spins[2]:spins[0]||spins[1]))
 // Undo and redo keep whole views, so nothing is ever lost.
-const snap=()=>JSON.stringify({share,sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus,form:form.value,group:$('group').selectedIndex})
+const snap=()=>JSON.stringify({spag:[spag13.kind,spag13.k,spag13.alpha,spag13.width],share,sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus,form:form.value,group:$('group').selectedIndex})
 let past=[],future=[]
 function keep(){const now=snap();if(past.at(-1)!==now)past.push(now);if(past.length>60)past.shift();future=[]}
-function restore(t){const a=JSON.parse(t);({share=100,sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus}=a);form.value=a.form;$('group').selectedIndex=a.group;fly=false;update()}
+function restore(t){const a=JSON.parse(t);if(a.spag)[spag13.kind,spag13.k,spag13.alpha,spag13.width]=a.spag;({share=100,sky,views,sel,four,bridge,overlap,trails,spins,zoom,panX,panY,depth,yaw,pitch,names,lines,trace,path,focus}=a);form.value=a.form;$('group').selectedIndex=a.group;fly=false;update()}
 const same=(a,b)=>{const f=t=>{const o=JSON.parse(t);if(o.spins.some(Boolean)){delete o.views;delete o.yaw}return JSON.stringify(o)};return f(a)===f(b)}
 function step(from,to){const now=snap();let t=from.pop();while(t&&same(t,now))t=from.pop();if(t){to.push(now);restore(t)}buttons()}
 function buttons(){$('back').disabled=!past.length;$('redo').disabled=!future.length;$('pause').setAttribute('aria-label',moving()?'Pause':'Play');$('pause').firstElementChild.firstElementChild.setAttribute('d',moving()?'M8 4v16M16 4v16':'M7 4l13 8-13 8z')}
@@ -498,4 +579,63 @@ window.bells9={get on(){return on},get playing(){return !!timer},get step(){retu
 document.head.insertAdjacentHTML('beforeend','<style>#melody9 svg{width:14px;height:14px;vertical-align:-2px}#melody9{color:#2b1626!important;background:linear-gradient(#ffe9b8,#ffc46f)!important;border-color:#fff0c8!important}#sky .go{flex-wrap:wrap}#sky .go button{width:auto;min-width:0;flex:0 1 auto}</style>')})()
 </script><!-- /star bells --></html>
 
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88544f0dd7dc4b85b5fa8f64f95b5927"}'></script><!-- End Cloudflare Web Analytics -->
+<script>// Claude: named projections, invariants and the spaghetti lab for the 4D shadows.
+;(()=>{
+const P=$('proj13')
+P.onchange=()=>{keep();const k=P.value;views[sel][4]=k;if(k!=='free'){views[sel][0]=0;spins[sel]=0}update();buttons();$('hint').textContent=(sel?'Aqua':'Gold')+' is now '+proj13.label(sel).toLowerCase()+'. '+(k==='free'?'':'Turn it in 3D and it keeps that name. Turn it in 4D and the label shows how far it has moved.')}
+$('group13').onchange=()=>{keep();spag13.kind=$('group13').value;update()}
+$('next13').onclick=()=>{keep();spag13.k=(spag13.k*7+13)%1200;update()}
+$('alpha13').oninput=e=>{spag13.alpha=+e.target.value/100;update()}
+$('width13').oninput=e=>{spag13.width=+e.target.value/10;update()}
+// Crossings between bridges, against a random matching of the same corners.
+let seed13=7;const rnd=()=>(seed13=seed13*16807%2147483647)/2147483647
+function shuffled(n){const a=[...Array(n).keys()];seed13=7;for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function crossings(G,A,list,match){
+ let c=0,pairs=0;const n=list.length,step=n>420?2:1
+ for(let x=0;x<n;x+=step){const i=list[x],a=G[i],b=A[match?match[i]:i];for(let y=x+step;y<n;y+=step){const j=list[y],p=G[j],q=A[match?match[j]:j];pairs++
+  const d1=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),d2=(b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]);if(d1*d2>=0)continue
+  const d3=(q[0]-p[0])*(a[1]-p[1])-(q[1]-p[1])*(a[0]-p[0]),d4=(q[0]-p[0])*(b[1]-p[1])-(q[1]-p[1])*(b[0]-p[0]);if(d3*d4<0)c++}}
+ return pairs?c/pairs:0
+}
+function bridged(){const n=poly4.get(+form.value).p.length,all=[];for(let i=0;i<n;i++)if(threadOn(i,n))all.push(i);return all}
+let lastT=0,match=null,matchN=0
+window.tangle13=function(G,A){
+ const list=bridged();if(list.length<2)return null
+ if(matchN!==G.length){match=shuffled(G.length);matchN=G.length}
+ const real=crossings(G,A,list),rand=crossings(G,A,list,match)
+ return {real,rand,read:rand?Math.max(0,1-real/rand):1,n:list.length}
+}
+function readout(){
+ const L=spag13.lay;if(!bridge||sky||!L||!L.projected||L.projected.length<2){$('tangle13').textContent='';return}
+ const t=tangle13(L.projected[0],L.projected[1]);if(!t)return
+ const pc=x=>Math.round(x*100)+'%'
+ $('tangle13').textContent='Bridges crossing: '+pc(t.real)+' of pairs · a random matching: '+pc(t.rand)+' · readability '+pc(t.read)+(t.read>.8?' · still readable':t.read>.4?' · getting tangled':' · spaghetti')
+}
+const up=update;update=function(...a){const r=up.apply(this,a);readout();return r}
+const dr=draw;draw=function(...a){const r=dr.apply(this,a);const now=performance.now();if(bridge&&!sky&&now-lastT>450){lastT=now;readout()}return r}
+// Sweep: turn only aqua through 4D and chart readability at each angle, in the layout you see now.
+const chart=$('chart13');let sweep=null
+function screenPoints(j,a){const L=spag13.lay,[,t,r,b]=views[j],s=j?1:-1;return proj13.project(j,+form.value,a,t).points.map(p=>{const q=turn(p,r,b);return [L.w/2+panX*L.w+zoom*(s*L.dx+q[0]*L.scale),L.h/2+panY*L.h+zoom*(s*L.dy+q[1]*L.scale)]})}
+function drawChart(){
+ if(!sweep)return;const g=chart.getContext('2d'),W=chart.width,H=chart.height;chart.hidden=false
+ g.clearRect(0,0,W,H);g.fillStyle='#0b0618';g.fillRect(0,0,W,H);g.strokeStyle='#ffffff22';g.lineWidth=1;for(const y of [.25,.5,.75]){g.beginPath();g.moveTo(34,8+y*(H-30));g.lineTo(W-6,8+y*(H-30));g.stroke()}
+ g.fillStyle='#b9b0e6';g.font='13px system-ui';g.fillText('100%',2,14);g.fillText('0%',10,H-20);g.fillText('0°',30,H-4);g.fillText('180°',W/2-12,H-4);g.fillText('360°',W-34,H-4)
+ const X=a=>34+(W-40)*a/360,Y=v=>8+(1-v)*(H-30)
+ g.strokeStyle='#00f0ff';g.lineWidth=2.5;g.beginPath();sweep.pts.forEach(([a,v],i)=>i?g.lineTo(X(a),Y(v)):g.moveTo(X(a),Y(v)));g.stroke()
+ const now=((views[1][0]*180/Math.PI)%360+360)%360;g.strokeStyle='#f9f002';g.beginPath();g.moveTo(X(now),8);g.lineTo(X(now),H-22);g.stroke()
+ const lo=sweep.pts.reduce((m,p)=>p[1]<m[1]?p:m,[0,2]);chart.setAttribute('aria-label','Readability as aqua turns through 4D. Lowest '+Math.round(lo[1]*100)+'% at '+lo[0]+'°.')
+}
+$('sweep13').onclick=()=>{
+ if(!spag13.lay)return;keep();spins[1]=0
+ const G=spag13.lay.projected[0],pts=[];for(let a=0;a<=360;a+=4){const t=tangle13(G,screenPoints(1,a*Math.PI/180));pts.push([a,t?t.read:1])}
+ sweep={pts};drawChart();const lo=pts.reduce((m,p)=>p[1]<m[1]?p:m,[0,2]),first=pts.find(p=>p[1]<.5)
+ $('tangle13').textContent='Aqua turned through 360°. Readability is lowest, '+Math.round(lo[1]*100)+'%, at '+lo[0]+'°'+(first?', and first falls below half at '+first[0]+'°.':', and never falls below half.')+' Tap the chart to stop aqua there.'
+}
+chart.onclick=e=>{if(!sweep)return;const b=chart.getBoundingClientRect(),a=Math.round(Math.max(0,Math.min(360,((e.clientX-b.left)/b.width*chart.width-34)/(chart.width-40)*360)));keep();spins[1]=0;views[1][0]=a*Math.PI/180;sel=1;four=true;update();drawChart()}
+form.addEventListener('change',()=>{sweep=null;chart.hidden=true})
+// Flying: choose a shadow to fly around, or both.
+const F=$('flyTo13')
+F.onchange=()=>{const k=+F.value,c=overlap?0:k*gapF;fly13=k?(overlap?1e-6:c):0;if(k)sel=k>0?1:0;const to=[c,0,k?1.15:2.3];flyTo(to,facing(to,[c,0,0]));$('hint').textContent=k?'Flying around '+(k>0?'aqua':'gold')+' only. Tour circles it.':'Flying around both shadows.'}
+$('fly').addEventListener('click',()=>{fly13=0;F.value='0'})
+})()
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88544f0dd7dc4b85b5fa8f64f95b5927"}'></script><!-- End Cloudflare Web Analytics -->
