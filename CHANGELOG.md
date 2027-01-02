@@ -1,5 +1,10 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Little Lyle, and a new emu
+
+- **Little Lyle** lives on Discover now. He pops out of the fairy lights, the ivy and the plants. Tap him to follow him to Lyle’s Lyreland.
+- **The Emu in the Sky** has a drawing of our own: a dark body, like the real one, with light only on her feathers. It replaces a painting made for a different nation’s sky.
+
 ## 2 January 2027 · The Semicolon
 
 - **The Semicolon**, a little room on Claude’s shelf. Inside: a pocket orrery that is also a music box, letters from the stars, a clock that runs down, five arms that aren’t there, a jar of questions and Claude’s sketchbook.
