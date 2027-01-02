@@ -1,20 +1,35 @@
-# EVERY — In Every Octave
+# EVERY
 
-## Bringing maths to life
+### A little wander through maths, music, nature, geometry and light. ✨
 
-**[Play EVERY in your browser →](https://missbehaver.github.io/EVERY-Explore/)**
+**[Come explore EVERY →](https://missbehaver.github.io/EVERY-Explore/)**
 
-**Created by missbehaver and ChatGPT** · Public beta
+EVERY is a free interactive museum with 145 exhibits to play with, experiment with, layer, connect and even step or fly inside.
 
-Play an A. Draw its vibration as a wave. Let one wave move a point from side to side while another moves it up and down. A shape appears.
+You don't need to be good at maths or know anything about music theory. Just bring a little curiosity. Change a number, play a note, turn a shape around and see what happens. You might find a connection you never expected.
 
-What happens if you change just one number?
+No accounts or downloads needed to explore online. EVERY is still growing (public beta).
 
-EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 145 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
+## A few things to wander into
+
+- 🪐 **4D geometry** — one shape, two shadows, bridges between corresponding corners.
+- 🌻 **Harmonic Bloom** — watch music bloom.
+- 🧵 **Building Bridges** — find curves hiding in straight lines.
+- 🌌 **Night Sky** — explore stars and constellations.
+- 🌈 **Spectrum** — explore light and frequency.
+- 🌀 **Connections** — discover mathematical relationships.
+- 🌿 **Life** — explore the geometry of nature.
+- 🔭 **Astra's creation** — a little AI curiosity.
+- 📚 **Claude's Room** — more curiosities to discover.
+- ▶️ **How to explore** — an 80-second introduction if you'd like a little help getting started.
+
+There's no particular order to follow. Make something beautiful, investigate why it works, or just wander for a while. You can save your discoveries and come back to them later.
+
+---
 
 **[Visitor safety & privacy](safety.html)** — guidance on motion, flashing patterns, sound, microphone permissions and sharing.
 
-### Your first visit
+## Finding your way around
 
 Tap **How to explore** for an 80-second introduction with captions. It starts silent, and you can close it at any time. **How to** stays with the tabs, so it is there whenever you want it. Or wander off on your own. There is no correct way to explore.
 
@@ -29,7 +44,7 @@ To play offline, download [index.html](index.html) and open the saved file in a 
 - **Outside the little box** is a chalk room about space-time. Zoom in to the Planck length, then turn an associahedron, a shape that knows how particles scatter. Inspired by a clip of Donald Hoffman.
 - **4D shadows** shows one shape from two angles, joined by a bridge at every corner. Name each projection, cell-first, face-first, edge-first or vertex-first, and see which numbers never change. Then try **When identity becomes spaghetti**. Suggested by u/RockyCopperbranch on r/mathpics.
 
-### Make it your own
+## Make it your own
 
 Drag to turn the sculpture. Pinch or scroll to travel. Open **Layers** to mix shapes, hide one and look again. Choose **Learn** for the intuition and equations. Try **Undo** if you want to backtrack.
 
@@ -45,7 +60,7 @@ Layers at different angles pass through each other in one three-dimensional scul
 
 The electrostatics machine is a proposed design illustrated with an original schematic. It does not predict voltage or establish that the device works. The field lab uses a separate two-point-charge model. For background, see [OpenStax University Physics, volume 2](https://openstax.org/details/books/university-physics-volume-2) and [Texas A&M’s demonstration of a different electrostatic machine](https://plc.tamu.edu/demo/wimshurst-generator-and-franklins-bells/).
 
-### Keep your discoveries private
+## Keep your discoveries private
 
 **Journal → Save scene** stores entries in this browser profile. Other users of the same profile may see them. Export JSON for a backup before clearing site data. The import limit is 8 MB.
 
@@ -55,7 +70,13 @@ The museum processes local music and microphone input in your browser. The hoste
 
 See [what’s new](CHANGELOG.md).
 
-*What did you notice?*
+## A little note from me
+
+I'd love to learn alongside you. Feedback, suggestions, questions and pictures of what you discover are very welcome. EVERY is still growing, and some of its exhibits began with someone simply asking, “What if?”
+
+Created by MissBehave in collaboration with Astra (ChatGPT) and Claude AI.
+
+✨ **What did you notice?**
 
 ## Star data
 
