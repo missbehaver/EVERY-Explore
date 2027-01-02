@@ -1,5 +1,13 @@
 # What’s new in EVERY
 
+## 2 January 2027 · One curve three ways, and a shape outside space-time
+
+- **The elliptic glow room**: one equation, y² = x³ + ax + b, seen three ways in a glowing 3D room. As a **doughnut**, the way it looks over the complex numbers, with the real curve as one or two rings on it. As a **real curve**, where you can add two points with a straight line. And **mod p**, where the curve breaks into a scatter of glowing points.
+- Mod p, EVERY counts the points and checks **Hasse’s bound** every time. **Walk P, 2P, 3P …** and watch a point come back to infinity in a number of steps that divides the count. **Fold into its group** gathers the points into the group’s own shape: a ring of dots, or a grid wrapped round a doughnut.
+- **Outside the little box**, a chalk room for a big idea: some physicists think space and time are not the bottom layer of the world. **Zoom in** until the chalk grid frays at the Planck length, about 1.6 × 10⁻³⁵ m. **Step outside** the box. Then turn a real **associahedron**, where every corner is a way particles can scatter. **Joined at the hip** shows why space-time and quantum theory would come out of the shape together. It is an open question, and the room says so.
+- Both are new exhibits too, **Elliptic curve mod p** and **Associahedron**, so you can add them as layers, bridge them and fly through them. The two rooms link to each other, and the Curve study opens the glow room.
+- Thank you to **Erik Norman**, whose short video of elliptic curves mod p glowing in a 3D room inspired the glow room, and to **Donald Hoffman** for the idea behind the chalk room, in an animated clip shared from Giants Shoulder.
+
 ## 2 January 2027 · Straight lines in, curve out
 
 - **Straight lines, curved light**: hundreds of straight chords between two circles, and the curve they outline. Change the multiplier, the size and position of the second circle, the offset and the number of lines.

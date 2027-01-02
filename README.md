@@ -10,7 +10,7 @@ Play an A. Draw its vibration as a wave. Let one wave move a point from side to 
 
 What happens if you change just one number?
 
-EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 143 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
+EVERY is an interactive museum of sound, geometry, nature and the universe. Explore 145 exhibits, mix them into sculptures and keep a journal of what you notice. Bring your curiosity. No music theory or maths background needed.
 
 **[Visitor safety & privacy](safety.html)** — guidance on motion, flashing patterns, sound, microphone permissions and sharing.
 
@@ -25,6 +25,8 @@ To play offline, download [index.html](index.html) and open the saved file in a 
 - **Eight new rooms** covers chemistry, biology, perception, probability, Earth sciences, ecology, language and art. Try the reversible cube, a fungal network or the birthday experiment.
 - **Maths** lets you keep several studies together. Explore elliptic curves, modular forms and the Langlands programme, or add a curve to a sculpture.
 - **Laboratories** lets one experiment control another. **4D** opens 32 rotating wireframes. Try following one corner of a tesseract.
+- **Elliptic glow room** shows one curve three ways: a doughnut, a real curve and glowing points mod p. Walk a point round the group, or fold the points into its shape. Inspired by a video by Erik Norman.
+- **Outside the little box** is a chalk room about space-time. Zoom in to the Planck length, then turn an associahedron, a shape that knows how particles scatter. Inspired by a clip of Donald Hoffman.
 - **4D shadows** shows one shape from two angles, joined by a bridge at every corner. Name each projection, cell-first, face-first, edge-first or vertex-first, and see which numbers never change. Then try **When identity becomes spaghetti**. Suggested by u/RockyCopperbranch on r/mathpics.
 
 ### Make it your own
