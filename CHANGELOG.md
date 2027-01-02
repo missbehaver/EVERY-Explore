@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Story time for learning
+
+- **Story time** on the Learn page. The calm storyteller tells an exhibit's idea one line at a time, and the exhibit acts it out as she talks. Nine stories so far: how the sunflower finds its angle, a thread that ties itself into a knot, the strip with only one side, a tree made from one rule, what a triangle knows about space, two ripples meeting, the notes hiding inside a note, pendulums that always meet again, and how a tree fern frond opens.
+- Tap the words to pause. Go back or skip a line with the arrows. At the end, **Try it yourself** opens the controls, so you can do what the story just did.
+- **Little Lyle** still peeks, sings and hides on Discover, now without speech bubbles.
+
 ## 2 January 2027 · Little Lyle, and a new emu
 
 - **Little Lyle** lives on Discover now. He pops out of the fairy lights, the ivy and the plants. Tap him to follow him to Lyle’s Lyreland.
