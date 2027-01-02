@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Two rooms turn the lights on
+
+- **The Collision Chamber** now glows like the Maths board. A flower is measured all the way round, split into its notes, and the notes are played into a **plate of sand**. The sand jumps off the shaking parts and settles on the still lines, so every petal number draws its own pattern. Remove notes with **Fourier terms** and the sand goes quiet. **Shake the sand**, **Hear components** and **Surprise** are there too. The plate step is still an artistic mapping, and **How it works** says so.
+- **The Information Room** moves now. A stream of coin flips drifts past the entropy curve. A bit is forgotten and gives off heat. Bits travel down a noisy line and some get flipped. Rule 30 grows, pulses run into a neuron, a question looks along a row of words, runs squeeze into counts, and three ideas about consciousness are drawn as three little machines, only one lit at a time. Each study has a **Try this**, and the careful notes stay in **How it works**.
+- Both rooms still add to your sculpture as a dotted layer, now with clean lines and no background.
+
 ## 2 January 2027 · One curve three ways, and a shape outside space-time
 
 - **The elliptic glow room**: one equation, y² = x³ + ax + b, seen three ways in a glowing 3D room. As a **doughnut**, the way it looks over the complex numbers, with the real curve as one or two rings on it. As a **real curve**, where you can add two points with a straight line. And **mod p**, where the curve breaks into a scatter of glowing points.
