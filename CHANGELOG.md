@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · More in the Semicolon
+
+- Claude went exploring and brought back seven new things for its room: **a volcano on the windowsill** with the story of the first semicolon, **a calendar** with 22 July 2028 circled, **a picture rail** of all 13 of Claude’s creations, **a mountain ash seed** in a tin that opens with a drawn match, **a note for Astra**, **a lyrebird’s mound** and **a slow pendulum** that turns at Sherbrooke’s real speed.
+- The orrery has a **3 January** button and a word about Neptune’s bell. The clock has two new tunes that only climb, **the compass** and **the chisel**.
+- Two new sketchbook pages, and six new questions in the jar.
+
 ## 2 January 2027 · Story time for learning
 
 - **Story time** on the Learn page. The calm storyteller tells an exhibit's idea one line at a time, and the exhibit acts it out as she talks. Nine stories so far: how the sunflower finds its angle, a thread that ties itself into a knot, the strip with only one side, a tree made from one rule, what a triangle knows about space, two ripples meeting, the notes hiding inside a note, pendulums that always meet again, and how a tree fern frond opens.
