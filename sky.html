@@ -274,12 +274,22 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),blend=(a,b,u)=>{const x
 const active=()=>st.tie&&st.pick.length>1,joins=()=>{const p=st.pick,o=p.slice(1).map((c,k)=>[p[k],c,k,k+1]);if(st.weave.loop&&p.length>2)o.push([p.at(-1),p[0],p.length-1,0]);return o}
 // every thread is kept as points on the screen, so a finger can find it
 let chosen=-1,threads=[],plucks=new Map(),clock=0,running=false
-const along=(c,u)=>{const P=CON[c][5].flatMap(l=>l).map(i=>proj[i]).filter(Boolean);if(!P.length)return null;const x=u*(P.length-1),i=min(P.length-1,x|0),a=P[i],b=P[min(P.length-1,i+1)],f=x-i;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
-function spin(){threads=[];if(!active())return;const w=st.weave,J=joins(),sway=w.sway/100,t=clock,N=max(3,round(w.n*(J.length>5?.6:1)));J.forEach(([a,b,ka,kb],j)=>{
+// Measure only real, visible segments. Never interpolate across separate strokes.
+const lengthTable11=c=>{
+ const segments=[];let sum=0
+ for(const line of CON[c][5])for(let i=1;i<line.length;i++){
+  const a=proj[line[i-1]],b=proj[line[i]];if(!a||!b)continue
+  const d=hypot(b[0]-a[0],b[1]-a[1]);if(d<.01||d>=R*2.4)continue
+  segments.push({a,b,d,start:sum});sum+=d
+ }
+ return u=>{const x=u*sum,s=segments.find(s=>s.start+s.d>=x);if(!s)return null
+ const k=(x-s.start)/s.d;return [s.a[0]+k*(s.b[0]-s.a[0]),s.a[1]+k*(s.b[1]-s.a[1])]}
+}
+function spin(){threads=[];if(!active())return;const w=st.weave,J=joins(),sway=w.sway/100,t=clock,N=max(3,round(w.n));J.forEach(([a,b,ka,kb],j)=>{
  const i=lead(a),k=lead(b),p=proj[i],q=proj[k];if(!p||!q)return;const dx=q[0]-p[0],dy=q[1]-p[1],L=hypot(dx,dy);if(L>R*3||L<3)return;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux,A=min(R*.26,max(12,L*.3))*(w.wide/50),K=w.style==='coil'?72:w.style==='lace'?16:84
  const pal=hues[w.hue][1],tone=(s,u)=>pal?blend(s<.5?pal[0]:pal[1],s<.5?pal[1]:pal[2],s<.5?s*2:s*2-1):blend(tint[ka%8],tint[kb%8],u)
- const total=w.style==='lace'?N*2:N;for(let s=0;s<total;s++){const v=total>1?s/(total-1):.5,id=j+':'+s,pl=plucks.get(id),shake=pl?pl.a*sin(pl.t*34)*Math.exp(-pl.t*2.6):0,pts=[]
-  if(w.style==='lace'){const A0=along(a,v),B0=along(b,(v+w.twist/12)%1);if(!A0||!B0)continue;const mx=(A0[0]+B0[0])/2,my=(A0[1]+B0[1])/2,sag=A*(.9*sin(v*Math.PI*2+t*.9*sway)*(.25+sway))+shake;for(let m=0;m<=K;m++){const u=m/K,c=2*u*(1-u);pts.push([(1-u)*(1-u)*A0[0]+2*u*(1-u)*(mx+nx*sag)+u*u*B0[0],(1-u)*(1-u)*A0[1]+2*u*(1-u)*(my+ny*sag)+u*u*B0[1],c])}}
+ const total=N,lace=w.style==='lace',from11=lace&&lengthTable11(a),to11=lace&&lengthTable11(b);for(let s=0;s<total;s++){const v=lace?(s+.5)/total:w.style==='coil'?s/total:total>1?s/(total-1):.5,id=a+':'+b+':'+s,pl=plucks.get(id),shake=pl?pl.a*sin(pl.t*34)*Math.exp(-pl.t*2.6):0,pts=[]
+  if(w.style==='lace'){const A0=from11(v),B0=to11((v+w.twist/12)%1);if(!A0||!B0)continue;const mx=(A0[0]+B0[0])/2,my=(A0[1]+B0[1])/2,sag=A*(.9*sin(v*Math.PI*2+t*.9*sway)*(.25+sway))+shake;for(let m=0;m<=K;m++){const u=m/K,c=2*u*(1-u);pts.push([(1-u)*(1-u)*A0[0]+2*u*(1-u)*(mx+nx*sag)+u*u*B0[0],(1-u)*(1-u)*A0[1]+2*u*(1-u)*(my+ny*sag)+u*u*B0[1],c])}}
   else for(let m=0;m<=K;m++){const u=m/K,env=Math.pow(sin(Math.PI*u),.55);let off=0,go=0,z=0;if(w.style==='braid'){const rope=s%3,sub=(s/3|0)-(ceil3(N)-1)/2,th=w.twist*Math.PI*.8*u+rope*tau/3+t*sway*.5;off=A*.62*sin(th)+sub*A*.11*cos(th);z=sin(2*th)}else if(w.style==='ribbon'){const th=w.twist*Math.PI*.5*u+t*sway*.7;off=A*.8*(v*2-1)*cos(th)+A*.3*sin(u*Math.PI*2+t*sway*.6)*sway;z=(v*2-1)*sin(th)}else{const th=w.twist*tau*u+v*tau+t*sway*.8;off=A*.66*sin(th);go=A*.42*cos(th);z=cos(th)}
    off=(off+shake*sin(Math.PI*u))*env;go*=env;pts.push([p[0]+dx*u+nx*off+ux*go,p[1]+dy*u+ny*off+uy*go,z])}
   threads.push({id,pts,tone:u=>tone(v,u),L,v,pl})}})}
