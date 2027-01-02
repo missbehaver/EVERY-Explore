@@ -1,5 +1,11 @@
 # What’s new in EVERY
 
+## 2 January 2027 · Straight lines in, curve out
+
+- **Straight lines, curved light**: hundreds of straight chords between two circles, and the curve they outline. Change the multiplier, the size and position of the second circle, the offset and the number of lines.
+- EVERY checks the curve as you go. When both circles are the same, it really is a **cardioid** (multiplier 2), a **nephroid** (3) or another epicycloid with one cusp fewer than the multiplier. Make the circles different and it becomes a close cousin, and the lab says how far it is from the real thing. Open it from **Two circles, one weave** with **Why a curve?**
+- A new **Community corner** in Library and help collects the questions and experiments that came from people who wrote to EVERY, with thanks, and a few questions that are still open.
+
 ## 2 January 2027 · Two shadows, named
 
 - In **4D shadows**, each shadow can now use a **named projection**: cell-first, face-first, edge-first or vertex-first. Pick Gold or Aqua, choose its projection, and turn each one on its own. The label on screen says which projection you are looking at, and how far you have turned it through 4D.
