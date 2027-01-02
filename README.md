@@ -96,3 +96,16 @@ See [what’s new](CHANGELOG.md).
 - Star positions, brightness, colours and distances come from the [HYG Database](https://github.com/astronexus/HYG-Database) v4.1 by David Nash, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). EVERY uses a selection of 1,663 stars, in `night-sky.js` and inside `index.html`. That selection is shared under the same licence.
 - Constellation lines come from [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn, under the BSD 3-Clause licence. See [fonts/d3-celestial-LICENSE.txt](fonts/d3-celestial-LICENSE.txt).
 - The star stories are short retellings. Each one links to its source. Stories from First Nations peoples belong to those peoples, and are told here only from accounts they or their collaborators have already made public.
+
+
+EVERY
+
+Copyright © 2026–2027 Missbehave. All rights reserved.
+
+Created by Missbehave in collaboration with Astra and Claude AI.
+
+Free for personal exploration and educational use.
+
+Redistribution, commercial use and republication require prior permission.
+
+Third-party materials remain subject to their respective licences.
