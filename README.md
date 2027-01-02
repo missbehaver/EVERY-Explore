@@ -1,29 +1,50 @@
 # EVERY
 
-### A little wander through maths, music, nature, geometry and light. ✨
+Take a little wander through EVERY. ✨
+
+A place to learn, explore and discover unexpected connections between mathematics, music, nature, geometry and light.
+
+145 interactive exhibits to experiment with, layer, connect and even step and fly inside.
+
+🪐 4D geometry  
+One shape, two shadows, 600 bridges
+
+🌻 Harmonic Bloom  
+Watch music bloom
+
+🧵 Building Bridges  
+Find curves hiding in straight lines
+
+🌌 Night Sky  
+Explore stars and constellations
+
+🌈 Spectrum  
+Explore light and frequency
+
+🌀 Connections  
+Discover mathematical relationships
+
+🌿 Life  
+Explore the geometry of nature
+
+🔭 Astra’s creation  
+A little AI curiosity
+
+📚 Claude’s Room  
+More curiosities to discover
+
+▶️ How to explore  
+80 sec video
+
+Free, no accounts or downloads. No maths expertise needed, just curiosity.
+
+I’d love to learn alongside u. Feedback, suggestions and pictures welcome. :)
+
+Created by MissBehave in collaboration with Astra and Claude AI.
+
+✨ 𝓦𝓱𝓪𝓽 𝓭𝓲𝓭 𝓾 𝓷𝓸𝓽𝓲𝓬𝓮? 🦋✨
 
 **[Come explore EVERY →](https://missbehaver.github.io/EVERY-Explore/)**
-
-EVERY is a free interactive museum with 145 exhibits to play with, experiment with, layer, connect and even step or fly inside.
-
-You don't need to be good at maths or know anything about music theory. Just bring a little curiosity. Change a number, play a note, turn a shape around and see what happens. You might find a connection you never expected.
-
-No accounts or downloads needed to explore online. EVERY is still growing (public beta).
-
-## A few things to wander into
-
-- 🪐 **4D geometry** — one shape, two shadows, bridges between corresponding corners.
-- 🌻 **Harmonic Bloom** — watch music bloom.
-- 🧵 **Building Bridges** — find curves hiding in straight lines.
-- 🌌 **Night Sky** — explore stars and constellations.
-- 🌈 **Spectrum** — explore light and frequency.
-- 🌀 **Connections** — discover mathematical relationships.
-- 🌿 **Life** — explore the geometry of nature.
-- 🔭 **Astra's creation** — a little AI curiosity.
-- 📚 **Claude's Room** — more curiosities to discover.
-- ▶️ **How to explore** — an 80-second introduction if you'd like a little help getting started.
-
-There's no particular order to follow. Make something beautiful, investigate why it works, or just wander for a while. You can save your discoveries and come back to them later.
 
 ---
 
@@ -69,14 +90,6 @@ The electrostatics machine is a proposed design illustrated with an original sch
 The museum processes local music and microphone input in your browser. The hosted site uses Cloudflare Web Analytics to count visits. Microphone use requires permission. A hosted visit connects to the web host. Opening an external reference or loading an embedded YouTube video contacts another service. The Bookshelf lists individual image sources.
 
 See [what’s new](CHANGELOG.md).
-
-## A little note from me
-
-I'd love to learn alongside you. Feedback, suggestions, questions and pictures of what you discover are very welcome. EVERY is still growing, and some of its exhibits began with someone simply asking, “What if?”
-
-Created by MissBehave in collaboration with Astra (ChatGPT) and Claude AI.
-
-✨ **What did you notice?**
 
 ## Star data
 
